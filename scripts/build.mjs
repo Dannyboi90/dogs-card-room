@@ -39,15 +39,22 @@ cp(path.join(SRC, 'brand'), path.join(A, 'brand'));
 // fonts: OFL families from npm, only the subsets the stylesheet names
 fs.mkdirSync(path.join(A, 'fonts'));
 const css = fs.readFileSync(path.join(SRC, 'css/room.css'), 'utf8');
-const fontPkgs = new Set();
+const fontPkgs = new Set(), fontDir = pkg => path.join(ROOT, 'node_modules/@fontsource', pkg);
 for (const m of css.matchAll(/url\("\.\.\/fonts\/([^"]+)"\)/g)) {
-  const pkg = m[1].replace(/-(latin|latin-ext|cyrillic|arabic)-\d+-normal\.woff2$/, '');
+  const pkg = m[1].replace(/-(latin|latin-ext|cyrillic|arabic)-\d+-normal\.woff2$/, ''), from = path.join(fontDir(pkg), 'files', m[1]);
+  if (!fs.existsSync(from)) throw new Error('missing font file ' + m[1] + ' (expected ' + path.relative(ROOT, from) + '; run npm ci)');
   fontPkgs.add(pkg);
-  fs.copyFileSync(path.join(ROOT, 'node_modules/@fontsource', pkg, 'files', m[1]), path.join(A, 'fonts', m[1]));
+  fs.copyFileSync(from, path.join(A, 'fonts', m[1]));
 }
-// The OFL asks that every copy of a font carries its copyright notice and the license itself.
-fs.writeFileSync(path.join(A, 'fonts/LICENSE.txt'), [...fontPkgs].sort().map(pkg =>
-  '===== ' + pkg + ' =====\n\n' + fs.readFileSync(path.join(ROOT, 'node_modules/@fontsource', pkg, 'LICENSE'), 'utf8').trim() + '\n').join('\n'));
+// The OFL asks that every copy of a font carries its copyright notice and the license itself. No license, no build.
+function fontLicense(pkg) {
+  const file = path.join(fontDir(pkg), 'LICENSE');
+  if (!fs.existsSync(file)) throw new Error('missing license for the ' + pkg + ' font (expected ' + path.relative(ROOT, file) + '; run npm ci)');
+  const text = fs.readFileSync(file, 'utf8').trim();
+  if (!/SIL OPEN FONT LICENSE/i.test(text)) throw new Error('unexpected license text for the ' + pkg + ' font in ' + path.relative(ROOT, file));
+  return text;
+}
+fs.writeFileSync(path.join(A, 'fonts/LICENSE.txt'), [...fontPkgs].sort().map(pkg => '===== ' + pkg + ' =====\n\n' + fontLicense(pkg) + '\n').join('\n'));
 
 const editions = [];
 for (const L of LOCALES) {
