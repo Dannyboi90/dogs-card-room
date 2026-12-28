@@ -404,7 +404,8 @@ if (set.sound || (CONFIG.music && set.music)) { // a saved preference still need
 // ---- wiring --------------------------------------------------------------------------------
 addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !document.querySelector('dialog[open]')) { e.preventDefault(); undo(); } });
 addEventListener('hashchange', () => { const id = location.hash.slice(1); if (GAMES.some(g => g.id === id) && id !== G.id) load(id); });
-new ResizeObserver(() => { const w = width(); if (w !== lastW && s) { lastW = w; if (!table.busy) draw('instant'); else { table.skip(); draw('instant'); } } }).observe(tableBox);
+let resizeT = 0; // redraw on the next frame: resizing the table inside the observer's own callback raises a "ResizeObserver loop" error in Safari
+new ResizeObserver(() => { cancelAnimationFrame(resizeT); resizeT = requestAnimationFrame(() => { const w = width(); if (w !== lastW && s) { lastW = w; if (table.busy) table.skip(); draw('instant'); } }); }).observe(tableBox);
 table.felt.classList.toggle('cue', !!set.cue);
 html.classList.add('ready');
 lastW = width();

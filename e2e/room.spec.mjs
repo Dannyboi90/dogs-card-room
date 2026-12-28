@@ -392,8 +392,12 @@ test.describe('layout', () => {
     expect(await page.locator('.card.up img.f').first().getAttribute('src')).toContain('large-index/');
     const xs = await page.evaluate(() => [0, 1, 2, 3, 4, 5, 6].map(c => globalThis.__room.table.spots.get('t' + c).getBoundingClientRect()).map(r => [r.left, r.right]));
     expect(xs[0][0]).toBeGreaterThanOrEqual(0); expect(xs[6][1]).toBeLessThanOrEqual(320);
-    await page.setViewportSize({ width: 640, height: 320 }); // rotation keeps the game
+    await page.setViewportSize({ width: 640, height: 320 }); // rotation keeps the game and lays it out again
+    await page.waitForFunction(() => globalThis.__room.table.spots.get('t6').getBoundingClientRect().right > 330);
     await ready(page);
+    await expect(page.locator('.card')).toHaveCount(52);
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.waitForFunction(() => globalThis.__room.table.spots.get('t6').getBoundingClientRect().right <= 320);
     await expect(page.locator('.card')).toHaveCount(52);
   });
 });
