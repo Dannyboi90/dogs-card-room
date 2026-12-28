@@ -6,6 +6,7 @@ const at = (x, y) => 'translate3d(' + x + 'px,' + y + 'px,0)';
 const EASE = 'cubic-bezier(.2,.75,.15,1)';
 const CUES = { deal: ['deal', 0.62], flip: ['flip', 0.9], flipd: ['slide', 0.8], slide: ['slide', 1], found: ['square', 0.62], pair: ['square', 0.75], house: ['square', 0.95], square: ['square', 0.74], win: ['trill', 0.8] };
 const MARKS = ['♥', '♦', '♠', '♣'];
+const FACE_RETRY_MS = [1500, 4000];
 
 export class Table {
   constructor(root, o) {
@@ -16,6 +17,13 @@ export class Table {
     this.felt.append(this.spotBox, this.cardBox); root.append(this.felt);
     this.cards = new Map(); this.spots = new Map(); this.timers = []; this.seq = 0; this.busy = false; this.v = null; this.cur = null;
     this.bind();
+    addEventListener('online', () => this.reviveFaces());
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) this.reviveFaces(); });
+  }
+
+  // Faces that gave up while the connection was down get another round of tries.
+  reviveFaces() {
+    for (const e of this.cards.values()) if (e._f._stuck) { e._f._stuck = false; e._f._tries = 0; e._refetchFace(); }
   }
 
   later(fn, ms) { const t = setTimeout(() => { this.timers = this.timers.filter(x => x !== t); fn(); }, ms); this.timers.push(t); }
@@ -31,15 +39,18 @@ export class Table {
   mkCard(n, x, y) {
     const e = el('div', 'card'), inn = el('span', 'in'), b = el('img', 'b'), f = el('img', 'f'), m = el('span', 'badge');
     b.alt = ''; f.alt = ''; b.draggable = false; f.draggable = false; b.src = this.o.back(); b.decoding = 'async';
-    f.addEventListener('load', () => { f._again = false; });
-    f.addEventListener('error', () => { // one more try for a face the network dropped; the card stays playable by name either way
-      if (f._again || e._k < 0) return;
-      f._again = true;
-      setTimeout(() => { if (e._k >= 0 && e.isConnected) { f.removeAttribute('src'); f.src = this.o.face(e._k, e._big); } }, 1500); // cleared first: some engines ignore an unchanged address
+    // A face the network dropped is asked for again: twice on a timer, then whenever the connection returns
+    // (see reviveFaces). The card stays playable by name the whole time.
+    const refetchFace = () => { if (e._k >= 0 && e.isConnected) { f.removeAttribute('src'); f.src = this.o.face(e._k, e._big); } }; // cleared first: some engines ignore an unchanged address
+    f.addEventListener('load', () => { f._tries = 0; f._stuck = false; });
+    f.addEventListener('error', () => {
+      if (e._k < 0) return;
+      f._tries = (f._tries || 0) + 1;
+      if (f._tries <= FACE_RETRY_MS.length) setTimeout(refetchFace, FACE_RETRY_MS[f._tries - 1]); else f._stuck = true;
     });
     inn.append(b, f); e.append(inn, m);
     e.setAttribute('role', 'button'); e.tabIndex = -1;
-    e._n = n; e._k = -1; e._x = x; e._y = y; e._f = f; e._b = b; e._m = m;
+    e._n = n; e._k = -1; e._x = x; e._y = y; e._f = f; e._b = b; e._m = m; e._refetchFace = refetchFace;
     e.style.transform = at(x, y);
     this.cardBox.append(e); this.cards.set(n, e);
     return e;
@@ -47,7 +58,7 @@ export class Table {
 
   face(e, k, big) {
     if (k < 0 || (e._k === k && e._big === big)) return;
-    e._k = k; e._big = big; e._f.src = this.o.face(k, big);
+    e._k = k; e._big = big; e._f._tries = 0; e._f._stuck = false; e._f.src = this.o.face(k, big);
     const q = (k / 13) | 0;
     e._m.textContent = MARKS[q]; e._m.className = 'badge ' + (q < 2 ? 'r' : 'd');
   }

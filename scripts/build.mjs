@@ -98,7 +98,7 @@ ${alternates}
 <h1>${esc(T.title)}</h1>
 <details class="cnd-lang" lang="${L.tag}" dir="${L.dir}"><summary aria-label="${esc(T.language)}: ${esc(L.name)}"><span>${esc(L.name)}</span><span aria-hidden="true">▾</span></summary><ul aria-label="${esc(T.language)}">${langs}</ul></details>
 </header>
-<main id="room"><noscript><p>${esc(T.noscript)}</p></noscript></main>
+<main id="room"><noscript><p>${esc(T.noscript)}</p></noscript><p id="reload" class="reload" hidden><a class="pill" href="">${esc(T.newDeal)}</a></p></main>
 <footer><p>${esc(T.privacy)}</p><p><a href="${MAIN}${L.path}">${esc(T.back)}</a> · ${esc(T.sfx)}</p></footer>
 </body>
 </html>

@@ -386,6 +386,24 @@ test.describe('when the network drops something', () => {
     bad.length = 0;
   });
 
+  test('a card face that keeps failing is asked for again when the connection returns', async ({ page }) => {
+    let down = true, n = 0;
+    await page.route('**/deck/standard/KH.webp', r => { n++; return down ? r.abort() : r.continue(); });
+    await open(page, { game: 'klondike', storage: { [NEAR.klondike[0]]: NEAR.klondike[1] }, settings: {} });
+    const face = () => page.evaluate(() => { const f = globalThis.__room.table.elAt('t0', 0)._f; return { stuck: !!f._stuck, width: f.naturalWidth }; });
+    await page.waitForFunction(() => globalThis.__room.table.elAt('t0', 0)._f._stuck, null, { timeout: 12000 }); // both timed tries have failed
+    expect((await face()).width).toBe(0);
+    expect(await page.locator('.card[data-p="t0"]').first().getAttribute('aria-label')).toMatch(/King of Paws/); // still named, still playable
+    const tries = n;
+    await page.waitForTimeout(1500);
+    expect(n).toBe(tries); // no hammering while the connection is down
+    down = false;
+    await page.evaluate(() => dispatchEvent(new Event('online')));
+    await page.waitForFunction(() => globalThis.__room.table.elAt('t0', 0)._f.naturalWidth > 0, null, { timeout: 8000 });
+    expect((await face()).stuck).toBe(false);
+    bad.length = 0;
+  });
+
   test('if the game’s code fails to arrive, the page loads itself once more and deals', async ({ page }) => {
     let docs = 0;
     page.on('request', r => { if (r.isNavigationRequest()) docs++; });
@@ -394,19 +412,31 @@ test.describe('when the network drops something', () => {
     await ready(page); // only reached after the automatic second load
     expect(docs).toBe(2);
     expect(await page.evaluate(() => sessionStorage.getItem('dcr:retry'))).toBeNull();
+    await expect(page.locator('#reload')).toHaveCount(0); // the fallback link is gone once the room has started
     bad.length = 0;
   });
 
-  test('a load that keeps failing is retried once, never in a loop', async ({ page }) => {
-    let docs = 0;
-    page.on('request', r => { if (r.isNavigationRequest()) docs++; });
-    await page.route('**/assets/js/table.js', r => r.abort());
-    await page.goto(BASE);
-    await page.waitForTimeout(6000); // room for a third attempt, if there were one
-    expect(docs).toBe(2);
-    await expect(page.locator('html.ready')).toHaveCount(0);
-    bad.length = 0;
-  });
+  for (const [path, label] of [['', 'New deal'], ['ar/', 'توزيعة جديدة']]) {
+    test('a load that keeps failing is retried once, then offers its own way back (' + (path || 'en') + ')', async ({ page }) => {
+      let docs = 0, down = true;
+      page.on('request', r => { if (r.isNavigationRequest()) docs++; });
+      await page.route('**/assets/js/table.js', r => (down ? r.abort() : r.continue()));
+      await page.goto(BASE + path);
+      const link = page.locator('#reload a');
+      await expect(link).toBeVisible({ timeout: 10000 }); // shown only after the one automatic retry has also failed
+      expect(docs).toBe(2);
+      await expect(link).toHaveText(label);
+      await page.waitForTimeout(2500); // room for a third automatic attempt, if there were one
+      expect(docs).toBe(2);
+      await expect(page.locator('html.ready')).toHaveCount(0);
+      down = false;
+      await link.click();
+      await ready(page);
+      expect(docs).toBe(3);
+      await expect(page.locator('#reload')).toHaveCount(0);
+      bad.length = 0;
+    });
+  }
 });
 
 test.describe('layout', () => {
