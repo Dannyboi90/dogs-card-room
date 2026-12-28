@@ -1,0 +1,23 @@
+// The active editions, in the order of the catnamed.dog language picker.
+export const LOCALES = [
+  { id: 'en', tag: 'en-US', path: '', name: 'English', dir: 'ltr' },
+  { id: 'ar', tag: 'ar-SA', path: 'ar/', name: 'العربية', dir: 'rtl' },
+  { id: 'es', tag: 'es-ES', path: 'es/', name: 'Español', dir: 'ltr' },
+  { id: 'fr', tag: 'fr-FR', path: 'fr/', name: 'Français', dir: 'ltr' },
+  { id: 'it', tag: 'it-IT', path: 'it/', name: 'Italiano', dir: 'ltr' },
+  { id: 'cs', tag: 'cs-CZ', path: 'cs/', name: 'Čeština', dir: 'ltr' },
+  { id: 'hi', tag: 'hi-IN', path: 'hi/', name: 'हिंदी', dir: 'ltr' },
+  { id: 'ur', tag: 'ur-PK', path: 'ur/', name: 'اردو', dir: 'rtl' },
+  { id: 'ru', tag: 'ru-RU', path: 'ru/', name: 'Русский', dir: 'ltr' },
+  { id: 'pt', tag: 'pt-BR', path: 'pt/', name: 'Português', dir: 'ltr' },
+  { id: 'zh-hans', tag: 'zh-Hans', path: 'zh-hans/', name: '简体中文', dir: 'ltr' },
+  { id: 'zh-hant', tag: 'zh-Hant', path: 'zh-hant/', name: '繁體中文', dir: 'ltr' },
+  { id: 'ja', tag: 'ja', path: 'ja/', name: '日本語', dir: 'ltr' },
+  { id: 'ko', tag: 'ko', path: 'ko/', name: '한국어', dir: 'ltr' },
+  { id: 'de', tag: 'de', path: 'de/', name: 'Deutsch', dir: 'ltr' },
+  { id: 'tr', tag: 'tr', path: 'tr/', name: 'Türkçe', dir: 'ltr' },
+  { id: 'fa', tag: 'fa', path: 'fa/', name: 'فارسی', dir: 'rtl' },
+  { id: 'la', tag: 'la', path: 'la/', name: 'Latina', dir: 'ltr' },
+  { id: 'eo', tag: 'eo', path: 'eo/', name: 'Esperanto', dir: 'ltr' },
+  { id: 'tok', tag: 'tok', path: 'tok/', name: 'Toki Pona', dir: 'ltr' },
+];

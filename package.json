@@ -1,0 +1,24 @@
+{
+  "name": "dogs-card-room",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dog's Card Room: eight browser card games for catnamed.dog",
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "check": "npm test && npm run build && node scripts/check-dist.mjs",
+    "test:e2e": "playwright test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@fontsource/fraunces": "^6.0.2",
+    "@fontsource/inter": "^6.0.1",
+    "@fontsource/noto-kufi-arabic": "^6.0.0",
+    "@fontsource/noto-sans-arabic": "^6.0.0",
+    "@playwright/test": "^1.66.1"
+  }
+}
