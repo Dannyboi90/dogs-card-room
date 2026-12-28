@@ -358,6 +358,57 @@ test.describe('motion and sound', () => {
   });
 });
 
+test.describe('when the network drops something', () => {
+  // These tests break requests on purpose, so each one clears the watcher's findings at its end.
+  test('a sound bank that failed to download can be switched on again', async ({ page }) => {
+    let n = 0;
+    await page.route(/\/assets\/js\/fx\.js/, r => (n++ ? r.continue() : r.abort()));
+    await open(page, { settings: {} });
+    await page.locator('.lead .pill', { hasText: 'Deal with sound' }).click();
+    await expect(page.locator('.say')).toHaveText('Sound couldn’t start in this browser.');
+    expect(await page.evaluate(() => globalThis.__room.set.sound)).toBe(false);
+    await ready(page);
+    await page.locator('.tools .pill', { hasText: 'Settings' }).click();
+    await page.locator('dialog[open] [role=switch]', { hasText: 'Card sounds' }).click();
+    await page.waitForFunction(() => globalThis.__room.snd.status().ready);
+    expect(await page.evaluate(() => globalThis.__room.set.sound)).toBe(true);
+    expect(n).toBe(2);
+    bad.length = 0;
+  });
+
+  test('a card face that failed to load is fetched once more', async ({ page }) => {
+    let n = 0;
+    await page.route('**/deck/standard/KH.webp', r => (n++ ? r.continue() : r.abort()));
+    await open(page, { game: 'klondike', storage: { [NEAR.klondike[0]]: NEAR.klondike[1] }, settings: {} }); // the King of Paws lies face up on the first column
+    await page.waitForFunction(() => { const f = globalThis.__room.table.elAt('t0', 0)._f; return f.complete && f.naturalWidth === 0; });
+    await page.waitForFunction(() => globalThis.__room.table.elAt('t0', 0)._f.naturalWidth > 0, null, { timeout: 8000 });
+    expect(n).toBeGreaterThanOrEqual(2);
+    bad.length = 0;
+  });
+
+  test('if the game’s code fails to arrive, the page loads itself once more and deals', async ({ page }) => {
+    let docs = 0;
+    page.on('request', r => { if (r.isNavigationRequest()) docs++; });
+    await page.route('**/assets/js/table.js', r => (docs < 2 ? r.abort() : r.continue()));
+    await page.goto(BASE);
+    await ready(page); // only reached after the automatic second load
+    expect(docs).toBe(2);
+    expect(await page.evaluate(() => sessionStorage.getItem('dcr:retry'))).toBeNull();
+    bad.length = 0;
+  });
+
+  test('a load that keeps failing is retried once, never in a loop', async ({ page }) => {
+    let docs = 0;
+    page.on('request', r => { if (r.isNavigationRequest()) docs++; });
+    await page.route('**/assets/js/table.js', r => r.abort());
+    await page.goto(BASE);
+    await page.waitForTimeout(6000); // room for a third attempt, if there were one
+    expect(docs).toBe(2);
+    await expect(page.locator('html.ready')).toHaveCount(0);
+    bad.length = 0;
+  });
+});
+
 test.describe('layout', () => {
   test.use(still);
   const SIZES = [[320, 640], [390, 780], [430, 900], [768, 1024], [1024, 768], [1440, 900], [740, 360]];

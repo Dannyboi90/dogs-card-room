@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { LOCALES } from './locales.mjs';
 
 const OUT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist');
+if (!fs.existsSync(OUT)) { console.error('dist/ is missing. Run npm run build first.'); process.exit(1); }
 const errs = [], files = [];
 (function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) walk(p); else files.push(p); } })(OUT);
 const rel = p => path.relative(OUT, p);

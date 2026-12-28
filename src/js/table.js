@@ -31,6 +31,12 @@ export class Table {
   mkCard(n, x, y) {
     const e = el('div', 'card'), inn = el('span', 'in'), b = el('img', 'b'), f = el('img', 'f'), m = el('span', 'badge');
     b.alt = ''; f.alt = ''; b.draggable = false; f.draggable = false; b.src = this.o.back(); b.decoding = 'async';
+    f.addEventListener('load', () => { f._again = false; });
+    f.addEventListener('error', () => { // one more try for a face the network dropped; the card stays playable by name either way
+      if (f._again || e._k < 0) return;
+      f._again = true;
+      setTimeout(() => { if (e._k >= 0 && e.isConnected) { f.removeAttribute('src'); f.src = this.o.face(e._k, e._big); } }, 1500); // cleared first: some engines ignore an unchanged address
+    });
     inn.append(b, f); e.append(inn, m);
     e.setAttribute('role', 'button'); e.tabIndex = -1;
     e._n = n; e._k = -1; e._x = x; e._y = y; e._f = f; e._b = b; e._m = m;

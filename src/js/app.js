@@ -389,7 +389,7 @@ function openInspect() {
 function soundOn(v) {
   set.sound = v; keep(); offer.hidden = v || offer.hidden;
   if (!v) return snd.disable();
-  snd.enable(set.vol).then(() => snd.cue('slide', table.felt, 0.8), () => { set.sound = false; keep(); say(T.audioFail); });
+  snd.enable(set.vol).then(() => snd.cue('slide', table.felt, 0.8), () => { snd.disable(); set.sound = false; keep(); say(T.audioFail); });
 }
 function musicOn(v) {
   set.music = v; keep();
@@ -408,6 +408,7 @@ let resizeT = 0; // redraw on the next frame: resizing the table inside the obse
 new ResizeObserver(() => { cancelAnimationFrame(resizeT); resizeT = requestAnimationFrame(() => { const w = width(); if (w !== lastW && s) { lastW = w; if (table.busy) table.skip(); draw('instant'); } }); }).observe(tableBox);
 table.felt.classList.toggle('cue', !!set.cue);
 html.classList.add('ready');
+try { sessionStorage.removeItem('dcr:retry'); } catch { /* storage unavailable */ } // guard.js may retry a later failed load
 lastW = width();
 load(GAMES.some(g => g.id === location.hash.slice(1)) ? location.hash.slice(1) : set.game);
 (globalThis.requestIdleCallback || (f => setTimeout(f, 1200)))(() => { // warm the faces so a flip never waits for the network

@@ -88,6 +88,7 @@ ${alternates}
 <link rel="modulepreload" href="${a}js/app.js">
 <link rel="modulepreload" href="${a}js/table.js">
 <link rel="modulepreload" href="${a}js/i18n/${L.id}.js">
+<script defer src="${a}js/guard.js"></script>
 <script type="module" src="${a}js/app.js"></script>
 </head>
 <body>
