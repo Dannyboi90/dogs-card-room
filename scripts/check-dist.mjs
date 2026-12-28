@@ -19,8 +19,9 @@ for (const f of files) {
     const text = fs.readFileSync(f, 'utf8'), scan = path.basename(f) === 'fx.js' ? text.replace(/const PCM = '[^']*';/, '') : text;
     const m = scan.match(PRIVATE);
     if (m) errs.push('private or development reference "' + m[0] + '" in ' + rel(f));
-    for (const u of scan.match(/https?:\/\/[^\s"'<>)]+/g) || []) {
-      if (!EXTERNAL.test(u) && !/^http:\/\/www\.(w3|sitemaps)\.org\//.test(u) && !/^https:\/\/openfontlicense\.org/.test(u)) errs.push('external URL ' + u + ' in ' + rel(f));
+    const citesOnly = rel(f) === 'assets/fonts/LICENSE.txt'; // the font licenses name their sources; nothing loads them
+    for (const u of citesOnly ? [] : scan.match(/https?:\/\/[^\s"'<>)]+/g) || []) {
+      if (!EXTERNAL.test(u) && !/^http:\/\/www\.(w3|sitemaps)\.org\//.test(u)) errs.push('external URL ' + u + ' in ' + rel(f));
     }
     if (/(href|src|srcset)="\/[^/]/.test(scan) || /url\(\s*["']?\//.test(scan)) errs.push('root-absolute URL in ' + rel(f));
     if (ext === '.svg' && /<script|onload=|href="http/i.test(text)) errs.push('active content in ' + rel(f));

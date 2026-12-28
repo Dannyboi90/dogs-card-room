@@ -39,11 +39,15 @@ cp(path.join(SRC, 'brand'), path.join(A, 'brand'));
 // fonts: OFL families from npm, only the subsets the stylesheet names
 fs.mkdirSync(path.join(A, 'fonts'));
 const css = fs.readFileSync(path.join(SRC, 'css/room.css'), 'utf8');
+const fontPkgs = new Set();
 for (const m of css.matchAll(/url\("\.\.\/fonts\/([^"]+)"\)/g)) {
   const pkg = m[1].replace(/-(latin|latin-ext|cyrillic|arabic)-\d+-normal\.woff2$/, '');
+  fontPkgs.add(pkg);
   fs.copyFileSync(path.join(ROOT, 'node_modules/@fontsource', pkg, 'files', m[1]), path.join(A, 'fonts', m[1]));
 }
-fs.writeFileSync(path.join(A, 'fonts/LICENSE.txt'), 'Fraunces, Inter, Noto Sans Arabic and Noto Kufi Arabic are distributed under the SIL Open Font License 1.1.\nhttps://openfontlicense.org\n');
+// The OFL asks that every copy of a font carries its copyright notice and the license itself.
+fs.writeFileSync(path.join(A, 'fonts/LICENSE.txt'), [...fontPkgs].sort().map(pkg =>
+  '===== ' + pkg + ' =====\n\n' + fs.readFileSync(path.join(ROOT, 'node_modules/@fontsource', pkg, 'LICENSE'), 'utf8').trim() + '\n').join('\n'));
 
 const editions = [];
 for (const L of LOCALES) {
