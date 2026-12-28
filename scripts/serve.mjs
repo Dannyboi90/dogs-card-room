@@ -11,7 +11,7 @@ function serveFile(req, res) {
   const url = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (!url.startsWith(PREFIX)) { res.writeHead(302, { location: PREFIX }); return res.end(); }
   let file = path.join(DIST, url.slice(PREFIX.length));
-  if (!file.startsWith(DIST)) return sendText(res, 403, 'Forbidden');
+  if (file !== DIST && !file.startsWith(DIST + path.sep)) return sendText(res, 403, 'Forbidden'); // nothing outside dist/, not even a neighbor named dist-something
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) {
     if (!url.endsWith('/')) { res.writeHead(301, { location: url + '/' }); return res.end(); }
     file = path.join(file, 'index.html');
