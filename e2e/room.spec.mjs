@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { BASE, GAMES, NEAR, range, watch, open, ready, state, said, tap } from './helpers.mjs';
+import { BASE, GAMES, NEAR, range, save, watch, open, ready, state, said, tap } from './helpers.mjs';
 import { LOCALES } from '../scripts/locales.mjs';
 
 let bad;
@@ -279,12 +279,31 @@ test.describe('secrecy and opponents', () => {
       expect(await leaks()).toBe(0);
       expect(await said(page)).not.toMatch(/undefined/);
     }
+    const house = page.locator('dialog[open] .housebtn'); // an eight played on the last of those turns is still waiting for its house
+    if (await house.count()) await house.first().click();
     const s = await state(page);
     expect(new Set([...s.hand, ...s.dog, ...s.stock, ...s.pile]).size).toBe(52);
     await page.locator('.tools .pill', { hasText: 'Restart' }).click(); await ready(page);
     const fresh = await state(page);
     await page.waitForTimeout(1500); // a turn pending from the old game must not land in the new one
     expect(await state(page)).toEqual(fresh);
+  });
+
+  test('Crazy Eights: closing the house chooser never strands the player', async ({ page }) => {
+    const hand = [7, 0], dog = [13, 14], pile = [1]; // Eight of Paws in hand, Two of Paws showing
+    const st = { hand, dog, pile, stock: range(52).filter(k => ![...hand, ...dog, ...pile].includes(k)), suit: 0, turn: 'you', drew: 0, drawn: -1, need: 0, passes: 0, over: null, seed: 1, last: null };
+    await open(page, { game: 'eights', storage: { 'dcr:v1:eights:': save({ order: range(52), seed: 1 }, st) }, settings: {} });
+    await tap(page, 'hand', 0);
+    await expect(page.locator('dialog[open] .housebtn')).toHaveCount(4);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('dialog[open]')).toHaveCount(0);
+    expect((await state(page)).need).toBe(1);
+    await tap(page, 'hand', 0); // any tap brings the question back
+    await expect(page.locator('dialog[open] .housebtn')).toHaveCount(4);
+    await page.keyboard.press('Escape');
+    await page.locator('.tools .pill', { hasText: 'Restart' }).click(); await ready(page);
+    const s = await state(page);
+    expect(s.need).toBe(0); expect(s.turn).toBe('you'); expect(s.over).toBeNull();
   });
 });
 

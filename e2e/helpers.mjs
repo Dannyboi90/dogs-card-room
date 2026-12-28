@@ -3,6 +3,7 @@ import { expect } from '@playwright/test';
 export const BASE = '/dogs-card-room/';
 export const GAMES = ['klondike', 'freecell', 'pairs', 'tripeaks', 'pyramid', 'spider', 'golf', 'eights'];
 export const range = n => Array.from({ length: n }, (_, i) => i);
+const ORIGIN = (process.env.SITE_ORIGIN || 'http://localhost:4173').replace(/\/+$/, '') + '/';
 const SETTINGS = { v: 1, game: 'klondike', opts: {}, sound: false, vol: 0.7, music: false, mvol: 0.38, back: 0, index: 'auto', cue: false, first: false };
 
 // Fail a test on any console error, page error, failed request or request that leaves the origin.
@@ -11,7 +12,7 @@ export function watch(page) {
   page.on('console', m => { if (m.type() === 'error') bad.push('console: ' + m.text()); });
   page.on('pageerror', e => bad.push('pageerror: ' + e.message));
   page.on('requestfailed', r => { const why = (r.failure() || {}).errorText || ''; if (!/abort|cancel/i.test(why)) bad.push('failed: ' + r.url() + ' ' + why); }); // a reload may cancel idle preloads
-  page.on('request', r => { if (!r.url().startsWith('http://localhost:4173/')) bad.push('external: ' + r.url()); });
+  page.on('request', r => { if (!r.url().startsWith(ORIGIN)) bad.push('external: ' + r.url()); });
   page.on('response', r => { if (r.status() >= 400) bad.push(r.status() + ': ' + r.url()); });
   return bad;
 }

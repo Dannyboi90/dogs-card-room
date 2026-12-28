@@ -34,6 +34,12 @@ npm run test:e2e    # browser tests against the built site
 
 `npm run check` runs the rule tests, the build and the release gate on `dist/`.
 
+To run the browser tests against a deployed copy instead of the local build, set `SITE_ORIGIN`:
+
+```sh
+SITE_ORIGIN=https://dannyboi90.github.io npx playwright test
+```
+
 ## How it is put together
 
 - `src/js/games/` holds one pure rule engine per game. State is plain JSON; every move returns a new state, so undo is a stack of earlier states.
