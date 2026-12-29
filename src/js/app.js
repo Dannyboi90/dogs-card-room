@@ -126,10 +126,10 @@ function syncButtons(box, items) {
   }
 }
 
-let namedGame = '';
+let gameOnButton = ''; // id of the game whose name the games button currently shows
 function updateBars() {
-  if (namedGame !== G.id) { // the label changes only with the game, so a held press on it survives a redraw too
-    namedGame = G.id;
+  if (gameOnButton !== G.id) { // the label changes only with the game, so a held press on it survives a redraw too
+    gameOnButton = G.id;
     bGames.replaceChildren(h('span', { class: 'gi', 'aria-hidden': 'true' }, '▾'), T.g[G.id].n);
     bGames.setAttribute('aria-label', T.games + ': ' + T.g[G.id].n);
   }
