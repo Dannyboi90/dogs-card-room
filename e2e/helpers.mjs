@@ -1,7 +1,8 @@
 import { expect } from '@playwright/test';
 
 export const BASE = '/dogs-card-room/';
-export const GAMES = ['klondike', 'freecell', 'pairs', 'tripeaks', 'pyramid', 'spider', 'golf', 'eights'];
+export const GAMES = ['klondike', 'freecell', 'pairs', 'tripeaks', 'pyramid', 'spider', 'golf', 'eights', 'balot'];
+export const SOLO = GAMES.filter(g => g !== 'balot'); // Balot opens with a call, not a card: it has tests of its own
 export const range = n => Array.from({ length: n }, (_, i) => i);
 const ORIGIN = (process.env.SITE_ORIGIN || 'http://localhost:4173').replace(/\/+$/, '') + '/';
 const SETTINGS = { v: 1, game: 'klondike', opts: {}, sound: false, vol: 0.7, music: false, mvol: 0.38, back: 0, index: 'auto', cue: false, first: false };
@@ -48,6 +49,22 @@ export async function tap(page, p, i = -1) {
   await page.mouse.click(pt.x, pt.y);
 }
 export const save = (st, s, o = {}) => ({ v: 1, st, s, h: [], o });
+
+// A real Balot table, played forward by the rules until want() likes what it sees, as a save.
+export async function balotAt(want, { seed = 1, to = 152, score = [0, 0], n = 1 } = {}) {
+  const { default: B } = await import('../src/js/games/balot.js'), { seeded } = await import('../src/js/cards.js');
+  for (let i = seed; i < seed + 5000; i++) {
+    const st = B.start({ to }, seeded(i)); let s = B.deal(st, { to });
+    Object.assign(s, { score: score.slice(), n });
+    for (let step = 0; step < 90; step++) {
+      if (want(s, B)) { delete s.ev; return ['dcr:v1:balot:' + to, save(st, s, { to })]; }
+      if (s.phase === 'done') break;
+      const h = B.waiting(s) ? null : B.hint(s);
+      s = h ? (s.phase === 'bid' ? B.act(s, h.bid.id) : B.act(s, 'hand', h.i)) : B.step(s);
+    }
+  }
+  throw new Error('no Balot table like that in 5,000 deals');
+}
 
 // Hand-built positions one move away from the end of each game.
 const f12 = [0, 1, 2, 3].map(q => range(12).map(r => q * 13 + r));

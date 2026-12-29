@@ -1,7 +1,7 @@
 // 简体中文
 export default {
   title: 'Dog 的纸牌室',
-  desc: '八款纸牌游戏，每张牌上都有 Dog。免费畅玩，无需账号，不做任何跟踪。',
+  desc: '九款纸牌游戏，每张牌上都有 Dog，规则和数学也由 Dog 来教。免费畅玩，无需账号，不做任何跟踪。',
   noscript: 'Dog 的纸牌室需要启用 JavaScript 才能发牌。',
   skip: '跳到牌桌',
   home: 'catnamed.dog 首页',
@@ -74,6 +74,15 @@ export default {
   e8Blocked: '双方都出不了牌。手牌少的一方获胜。', e8House: '当前家族：{house}',
   youWin: '你赢了。', dogWins: 'Dog 赢了。', tie: '平局。',
 
+  // Balot and the lesson button
+  learn: '跟 Dog 学', learnFail: '课程没有加载出来，请再试一次。', oMatch: '打到 152', oHand: '只打一局', dBalot: '你是我的搭档。尽量跟上。', dBalotWin: '是我带着你赢的。很温柔地。', dBalotLost: '我刚才在想晚饭。', stUs: '你和 Dog',
+  stThem: '左家和右家', stCall: '定约', blYou: '你', blDog: 'Dog', blLeft: '左家', blRight: '右家', blDealer: '庄家', blSun: 'Sun', blHokum: 'Hokum', blHokumOf: 'Hokum：{house}', blAshkal: 'Ashkal',
+  blKeep: '保持 Hokum：{house}', blNext: '下一局', blSheet: '计分表', blCall: '轮到你叫牌。', blSays: '{who}：{what}。', blTakes: '这一墩归{who}。', blYours: '这一墩归你。', blShows: '{who}：{what}，{n} 分。',
+  blBalot: '{who}有 Balot！2 分。', blSiri: 'Siri', blFifty: '五十', blHundred: '一百', blFour: '四百', blTrumpIs: '将牌：{house}', blNobody: '大家都过了。这次没有得分。', blLost: '左家和右家赢了。', blFollow: '必须跟出先出的家族。',
+  blHigher: '必须压过那张将牌，而且你压得过。', blTrumpIt: '你没有那个家族了，必须出将牌。', blHint: '换作我，会叫：{call}。', blUp: '明牌', blTrick: '这一墩', blLeftHand: '左家的手牌', blRightHand: '右家的手牌', blUs: '你们的墩', blThem: '他们的墩',
+  shPoints: '牌点', shGame: '局分', shProjects: '组合', shHand: '本局', shMatch: '比赛', shMade: '定约完成，双方各得自己的分。', shMissed: '定约失败，对方拿走全部。', shSweep: 'Kaboot！八墩全拿。',
+  shHokum: 'Hokum：162 牌点，除以 10，得 16 分。', shSun: 'Sun：130 牌点，先乘 2，再除以 10，得 26 分。',
+
   g: {
     klondike: {
       n: '经典接龙', s: '传统玩法。翻 1 张或翻 3 张。',
@@ -136,6 +145,18 @@ export default {
         '8 是万能牌。打出 8 后，由你指定接下来的家族。',
         '没牌可出？摸一张牌。能出就出，不能出就轮到对方。',
         '如果双方都出不了牌，也没有牌可摸，手牌少的一方获胜。'],
+    },
+    balot: {
+      n: 'Balot', s: '沙特人最爱的牌戏。你和 Dog 对阵两人。',
+      r: ['二对二，Dog 坐在你对面。32 张牌，从 7 到 A，每人 8 张。轮次向右走。',
+        '先每人发 5 张，再翻开 1 张。轮到你时，可以过牌，也可以拿下它：叫 Hokum，它的家族就是将牌；叫 Sun，就没有将牌。Sun 大过 Hokum。',
+        '四家都过，就进入第二轮，可以叫任何其他家族。第一轮里，最后两家还可以叫 Ashkal：等于 Sun，但明牌归自己的搭档。明牌是 A 时不行。',
+        '跟出先出的家族。Hokum 里跟不出时必须出将牌，能压过对手的将牌就要压。如果这一墩搭档赢定了，随便垫什么都行。',
+        '大小：A、10、K、Q、J、9、8、7。将牌里：J、9、A、10、K、Q、8、7。',
+        '组合会自动替你报出。三张相连是 Siri，四张相连是五十。五张相连，或者四张 A、K、Q、J、10，是一百。Sun 里的四张 A 是四百。只有组合最好的一方得分。',
+        '将牌的 K 和 Q 在同一手里就是 Balot，值 2 分。',
+        '叫牌的一方至少要和对方打平。做不到，对方拿走全部。八墩全拿叫 Kaboot：Hokum 得 25 分，Sun 得 44 分。',
+        '先到 152 分的一方获胜。各家规矩不同，这张桌子不玩加倍。'],
     },
   },
 };

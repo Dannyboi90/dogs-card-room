@@ -1,7 +1,7 @@
 // toki pona
 export default {
   title: 'tomo lipu pi soweli To',
-  desc: 'musi lipu 8. soweli To li lon lipu ale. musi li wile ala e mani. nimi sina li wile ala. jan li lukin ala e pali sina.',
+  desc: 'musi lipu 9. soweli To li lon lipu ale. ona li pana e sona musi e sona nanpa. musi li wile ala e mani. nimi sina li wile ala. jan li lukin ala e pali sina.',
   noscript: 'tomo lipu pi soweli To li wile e ilo JavaScript. ilo ni li pana e lipu.',
   skip: 'o tawa lipu musi',
   home: 'lipu lawa lon catnamed.dog',
@@ -74,6 +74,18 @@ export default {
   e8Blocked: 'jan ala li ken pana. jan li jo e lipu pi mute lili la ona li pini pona.', e8House: 'tomo pi tenpo ni: {house}',
   youWin: 'sina pini pona.', dogWins: 'soweli To li pini pona.', tie: 'sina en soweli To li sama.',
 
+  // Balot and the lesson button
+  learn: 'o kama sona tan To', learnFail: 'lipu sona li kama ala. o alasa sin.', oMatch: 'tawa 152', oHand: 'tenpo wan', dBalot: 'sina jan poka mi. o alasa tawa sama mi.',
+  dBalotWin: 'mi jo e sina lon monsi mi. mi pona tawa sina.', dBalotLost: 'mi pilin e moku.', stUs: 'sina en To', stThem: 'Poka Open en Poka Pini', stCall: 'wile', blYou: 'sina',
+  blDog: 'To', blLeft: 'Poka Open', blRight: 'Poka Pini', blDealer: 'jan pana', blSun: 'San', blHokum: 'Okun', blHokumOf: 'Okun: {house}', blAshkal: 'Asika', blKeep: 'o awen Okun: {house}',
+  blNext: 'tenpo sin', blSheet: 'lipu nanpa', blCall: 'o toki e wile sina.', blSays: '{who}: {what}.', blTakes: '{who} li jo e kulupu.', blYours: 'sina jo e kulupu.',
+  blShows: '{who}: {what}, nanpa {n}.', blBalot: 'Palo: {who}! nanpa 2.', blSiri: 'Sili', blFifty: 'Mute Lili', blHundred: 'Mute', blFour: 'Mute Suli', blTrumpIs: 'tomo wawa: {house}',
+  blNobody: 'jan ale li wile ala. nanpa li kama ala.', blLost: 'Poka Open en Poka Pini li pini pona.', blFollow: 'o pana e lipu pi tomo sama.',
+  blHigher: 'o pana e lipu wawa mute. sina ken.', blTrumpIt: 'sina jo ala e tomo ni. o pana e lipu pi tomo wawa.', blHint: 'mi la mi toki e ni: {call}.', blUp: 'lipu open',
+  blTrick: 'kulupu ni', blLeftHand: 'lipu pi Poka Open', blRightHand: 'lipu pi Poka Pini', blUs: 'kulupu sina', blThem: 'kulupu ona', shPoints: 'nanpa lipu', shGame: 'nanpa musi',
+  shProjects: 'kulupu suli', shHand: 'tenpo ni', shMatch: 'musi ale', shMade: 'wile li pini pona. kulupu tu li awen jo e nanpa ona.', shMissed: 'wile li pakala. kulupu ante li jo e ale.',
+  shSweep: 'Kapu! kulupu 8 ale li sina anu ona.', shHokum: 'Okun: nanpa lipu 162 li kipisi tawa 10 la ni li 16.', shSun: 'San: nanpa lipu 130 li kama mute tu li kipisi tawa 10 la ni li 26.',
+
   g: {
     klondike: {
       n: 'musi Klondike', s: 'musi pi tenpo suli. lipu sin 1 anu lipu sin 3.',
@@ -136,6 +148,18 @@ export default {
         'lipu nanpa 8 li ken lon tenpo ale. o pana e ona la o toki e tomo sin.',
         'sina ken ala pana la o kama jo e lipu wan. sina ken la o pana e ona. ken ala la tenpo sina li pini.',
         'jan ala li ken pana. kulupu len li jo ala e lipu. ni la jan pi lipu pi mute lili li pini pona.'],
+    },
+    balot: {
+      n: 'Palo', s: 'jan pi ma Sawusi li olin e musi ni. sina en To li utala e jan tu.',
+      r: ['jan tu li utala e jan tu. To li lon poka ante sina. lipu 32 li lon. jan wan li jo e lipu mute sama. tenpo li tawa poka pini.',
+        'open la jan ale li jo e lipu luka. lipu wan li open. tenpo sina la o wile ala, anu o jo e ona. Okun la tomo pi lipu ni li wawa. San la tomo wawa li lon ala. San li anpa e Okun.',
+        'jan ale li wile ala la tenpo nanpa tu li kama. ni la sina ken toki e tomo ante. tenpo nanpa wan la jan pini tu li ken toki e Asika: ni li San. lipu open li tawa jan poka ona. lipu open li nanpa wan la ona li ken ala.',
+        'o pana e lipu pi tomo sama. Okun la sina ken ala la o pana e lipu pi tomo wawa. o anpa e lipu wawa pi jan ante. jan poka sina li jo pona e kulupu la o pana e ijo ale.',
+        'wawa: nanpa wan, luka luka, jan lawa, meli lawa, jan lili, luka tu tu, luka tu wan, luka tu. tomo wawa la: jan lili, luka tu tu, nanpa wan, luka luka, jan lawa, meli lawa, luka tu wan, luka tu.',
+        'ilo li toki e kulupu suli tawa sina. lipu tu wan li linja la ni li Sili. lipu tu tu li linja la ni li Mute Lili. lipu luka li linja la ni li Mute. lipu suli tu tu li sama la ni kin li Mute. San la lipu nanpa wan tu tu li Mute Suli. kulupu suli nanpa wan taso li kama e nanpa.',
+        'jan wan li jo e jan lawa e meli lawa pi tomo wawa la ni li Palo. ona li nanpa 2.',
+        'kulupu pi wile musi o jo e nanpa sama anu nanpa mute. ala la kulupu ante li jo e ale. kulupu wan li jo e kulupu lipu ale la ni li Kapu: Okun la nanpa 25. San la nanpa 44.',
+        'kulupu nanpa wan tawa 152 li pini pona. tomo ante la nasin li ante. supa ni la nanpa li kama ala mute tu.'],
     },
   },
 };

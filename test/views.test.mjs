@@ -23,7 +23,7 @@ test('every game lays out inside its table at every width, with unique cards and
       list.sort((a, b) => a.i - b.i);
       for (let i = 1; i < list.length; i++) if (list[i - 1].up) assert.ok(list[i].y - list[i - 1].y >= ch * (v.M.big ? 0.3 : 0.2) - 0.5, where + ' index strip');
     }
-    for (const sp of v.spots) assert.ok(sp.x >= -0.5 && sp.x + cw <= v.M.W + 0.5, where + ' spot ' + sp.id);
+    for (const sp of v.spots) assert.ok(sp.y >= 0 && sp.y <= v.h && sp.x >= -0.5 && sp.x + cw <= v.M.W + 0.5, where + ' spot ' + sp.id);
   }
 });
 

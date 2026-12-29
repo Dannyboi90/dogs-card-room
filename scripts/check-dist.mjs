@@ -11,6 +11,7 @@ const errs = [], files = [];
 const rel = p => path.relative(OUT, p);
 const ALLOWED = new Set(['.html', '.js', '.css', '.svg', '.webp', '.woff2', '.txt', '.xml', '']);
 const EXTERNAL = /^https:\/\/(catnamed\.dog\/|dannyboi90\.github\.io\/dogs-card-room\/)/;
+const SOURCES = ['https://doi.org/10.1613/jair.1.17167', 'https://arxiv.org/abs/1208.4854', 'https://www.pagat.com/jass/baloot.html']; // cited by the lessons as plain links, never loaded
 const PRIVATE = /drive\.google|docs\.google|suno\.com|elevenlabs\.io|\/home\/|\/tmp\/|\/Users\/|anthropic\.com|claude\.ai|sourceMappingURL|Start-Here|BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{20}|sk-[A-Za-z0-9]{20}/i;
 
 for (const f of files) {
@@ -22,6 +23,7 @@ for (const f of files) {
     if (m) errs.push('private or development reference "' + m[0] + '" in ' + rel(f));
     const citesOnly = rel(f) === 'assets/fonts/LICENSE.txt'; // the font licenses name their sources; nothing loads them
     for (const u of citesOnly ? [] : scan.match(/https?:\/\/[^\s"'<>)]+/g) || []) {
+      if (rel(f) === 'assets/js/lesson.js' && SOURCES.includes(u)) continue;
       if (!EXTERNAL.test(u) && !/^http:\/\/www\.(w3|sitemaps)\.org\//.test(u)) errs.push('external URL ' + u + ' in ' + rel(f));
     }
     if (/(href|src|srcset)="\/[^/]/.test(scan) || /url\(\s*["']?\//.test(scan)) errs.push('root-absolute URL in ' + rel(f));
@@ -50,6 +52,7 @@ for (const L of LOCALES) {
   }
   const js = path.join(OUT, 'assets/js/i18n', L.id + '.js');
   if (!fs.existsSync(js)) errs.push(L.id + ': strings module missing');
+  if (!fs.existsSync(path.join(OUT, 'assets/js/i18n/lessons', L.id + '.js'))) errs.push(L.id + ': lessons module missing');
 }
 const count = d => fs.readdirSync(path.join(OUT, 'assets/deck', d)).length;
 if (count('standard') !== 52 || count('large-index') !== 52 || count('backs') !== 2 || count('suits') !== 8 || count('slots') !== 4) errs.push('deck file counts');

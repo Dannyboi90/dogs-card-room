@@ -1,9 +1,9 @@
 {
   "name": "dogs-card-room",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "Dog's Card Room: eight browser card games for catnamed.dog",
+  "description": "Dog's Card Room: nine browser card games for catnamed.dog, with lessons in the rules and the math",
   "scripts": {
     "test": "node --test",
     "build": "node scripts/build.mjs",

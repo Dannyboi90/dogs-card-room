@@ -31,8 +31,8 @@ a{color:var(--link)}
 .mast .brand{display:block;flex:none;line-height:0}
 .mast .brand img{display:block;height:44px;width:auto}
 .mast h1{font:700 clamp(1.15rem,2.6vw,1.6rem)/1.1 var(--title);margin:0;flex:1 1 auto;letter-spacing:-.01em}
-.cnd-lang{position:relative;font-weight:600}
-.cnd-lang summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;padding:6px 14px;border:1.5px solid var(--line);border-radius:22px;color:var(--link);background:var(--paper)}
+.cnd-lang{position:relative;font-weight:600;flex:none}
+.cnd-lang summary{white-space:nowrap;list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;padding:6px 14px;border:1.5px solid var(--line);border-radius:22px;color:var(--link);background:var(--paper)}
 .cnd-lang summary::-webkit-details-marker{display:none}
 .cnd-lang ul{position:absolute;inset-inline-end:0;top:calc(100% + 6px);z-index:1500;margin:0;padding:8px;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;min-width:min(300px,86vw);background:var(--paper);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 12px 30px #24142e40}
 .cnd-lang a{display:block;padding:9px 10px;border-radius:8px;text-decoration:none;color:var(--link)}
@@ -92,6 +92,12 @@ noscript p{padding:24px;font-weight:700}
 .spot .ico{font:700 calc(var(--cw)*.42)/1 var(--copy)}
 .spot.stock .ico{position:absolute;inset-inline-end:-5px;bottom:-6px;z-index:700;min-width:22px;padding:3px 5px;border-radius:11px;background:var(--gold);color:var(--fig);font-size:.78rem;text-align:center}
 .spot.stock .ico:empty{display:none}
+.card.dim .in img{filter:brightness(.62) saturate(.7)}
+/* a name beside each seat of a four-player table */
+.spot.tag{height:18px;border:0;pointer-events:none;border-radius:0}
+.spot.tag .ico{position:absolute;top:0;font:600 .74rem/18px var(--copy);color:#fff9ec;white-space:pre;unicode-bidi:plaintext;padding:0 7px;border-radius:9px;background:#24142ecc}
+.spot.tag.l .ico{left:0;text-align:left}.spot.tag.r .ico{right:0;text-align:right}.spot.tag.c .ico{left:50%;transform:translateX(-50%)}
+.spot.tag.now .ico{background:var(--gold);color:var(--fig)}
 .ghost{z-index:900;pointer-events:none}
 .ghost img{box-shadow:0 2px 5px #0a0410aa}
 .win{position:absolute;inset:0;z-index:1200;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;padding:16px;background:#24142ee0;color:var(--ivory);border-radius:inherit}
@@ -126,6 +132,33 @@ dialog.dlg::backdrop{background:#170a1fb3}
 .inspect{display:flex;flex-wrap:wrap;gap:8px}
 .bigcard{padding:0;border:none;background:none;border-radius:8px;cursor:pointer;line-height:0}
 .bigcard img{width:min(128px,27vw);height:auto;aspect-ratio:5/7;border-radius:5.6%/4%;box-shadow:0 2px 6px #24142e66}
+
+/* score sheet */
+.sheet{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.sheet th,.sheet td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:start}
+.sheet td,.sheet thead th{text-align:end}.sheet tbody th{font-weight:400}.sheet .sum th,.sheet .sum td{font-weight:700;background:var(--wash)}
+@media(max-width:400px) and (max-height:700px){.sheet{font-size:.88rem;line-height:1.3}.sheet th,.sheet td{padding:3px 5px}.dlg:has(.sheet) .dh{padding-block:6px}.dlg:has(.sheet) .db{gap:8px;padding-block:8px 12px;font-size:.92rem}} /* the whole sheet on a small phone */
+/* Dog's lessons */
+.pill.learn{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.lesson .db{gap:14px}.lesson .db .db{padding:0}
+.teacher{display:flex;align-items:center;gap:14px}
+.teacher img{width:78px;height:auto;aspect-ratio:5/7;border-radius:5.6%/4%;flex:none;box-shadow:0 2px 6px #24142e66;transform:rotate(-4deg)}
+.teacher blockquote{margin:0;font:italic 700 1.12rem/1.3 var(--title);color:var(--dim)}
+.db .steps{list-style:none;padding:0;display:grid;gap:14px;counter-reset:step}
+.steps li{display:grid;gap:8px;justify-items:start}
+.steps li p{display:flex;gap:9px;align-items:flex-start}
+.steps li p::before{counter-increment:step;content:counter(step);flex:none;width:1.65em;height:1.65em;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--paper);font:700 .82rem/1 var(--copy);margin-top:.05em}
+.fig{display:flex;align-items:center;flex-wrap:wrap;gap:6px;direction:ltr;padding:10px 12px;border-radius:12px;background:radial-gradient(ellipse at 50% 22%,#3b2349,#24142E 78%);color:var(--ivory)}
+.fig img,.fig .gap{width:52px;height:auto;aspect-ratio:5/7;border-radius:5.6%/4%}.fig .gap{border:1.5px dashed #fff9ec80}
+.fig b{font:700 1.15rem/1 var(--copy);padding:0 2px}.fig .yes{color:var(--gold)}.fig .no{color:#ffb3c1}
+.guess{display:flex;flex-wrap:wrap;gap:8px}.guess .pill{min-width:78px;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.guess .pill.truth{background:var(--gold);border-color:var(--gold);color:var(--fig)}.guess .pill.missed{text-decoration:line-through;opacity:.7}
+.formula{direction:ltr;unicode-bidi:isolate;font:700 1.02rem/1.5 var(--copy);font-variant-numeric:tabular-nums;padding:9px 12px;border-radius:10px;background:var(--wash);overflow-wrap:anywhere}
+.box{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:8px;background:var(--surface)}
+.box h3{margin:0}
+.bars{direction:ltr;display:grid;grid-template-columns:auto 1fr auto;gap:5px 10px;align-items:center;font-variant-numeric:tabular-nums;font-size:.92rem}
+.bars i{display:block;height:14px;border-radius:7px;background:var(--gold);min-width:3px}.bars i.said{background:var(--dim)}
+.lesson .modes .pill{flex:1 1 auto}
 
 @media(max-width:560px){
   .mast{padding-block:5px;gap:6px 10px;flex-wrap:nowrap}.mast .brand img{height:30px;width:auto}.mast h1{font-size:.98rem;line-height:1.15;min-width:0;text-wrap:balance}

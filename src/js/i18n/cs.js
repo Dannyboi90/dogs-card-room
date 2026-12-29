@@ -1,7 +1,7 @@
 // Čeština
 export default {
   title: 'Karetní pokoj kočky Dog',
-  desc: 'Osm karetních her s Dog na každé kartě. Zdarma, bez účtu a bez sledování.',
+  desc: 'Devět karetních her s Dog na každé kartě a s Dog jako učitelkou pravidel i počtů. Zdarma, bez účtu a bez sledování.',
   noscript: 'Karetní pokoj kočky Dog potřebuje JavaScript, aby mohl rozdat karty.',
   skip: 'Přejít ke kartám',
   home: 'Domů na catnamed.dog',
@@ -75,6 +75,18 @@ export default {
   e8Blocked: 'Nikdo nemůže hrát. Vyhrává, kdo má méně karet.', e8House: 'Dům ve hře: {house}',
   youWin: 'Vyhráváš.', dogWins: 'Dog vyhrává.', tie: 'Remíza.',
 
+  // Balot and the lesson button
+  learn: 'Uč se s Dog', learnFail: 'Lekce se nenačetla. Zkus to znovu.', oMatch: 'Do 152', oHand: 'Jedna hra', dBalot: 'Jsi můj spoluhráč. Snaž se mi stačit.',
+  dBalotWin: 'Nesla jsem tě. Něžně.', dBalotLost: 'Myslela jsem na večeři.', stUs: 'Ty a Dog', stThem: 'Levý a Pravý', stCall: 'Závazek', blYou: 'Ty', blDog: 'Dog', blLeft: 'Levý',
+  blRight: 'Pravý', blDealer: 'rozdává', blSun: 'Sun', blHokum: 'Hokum', blHokumOf: 'Hokum: {house}', blAshkal: 'Ashkal', blKeep: 'Zůstat u Hokum: {house}', blNext: 'Další hra',
+  blSheet: 'Zápis bodů', blCall: 'Hlásíš ty.', blSays: '{who}: {what}.', blTakes: 'Zdvih bere {who}.', blYours: 'Zdvih je tvůj.', blShows: '{who}: {what}, body: {n}.',
+  blBalot: 'Balot má {who}! 2 body.', blSiri: 'Siri', blFifty: 'Padesát', blHundred: 'Sto', blFour: 'Čtyři sta', blTrumpIs: 'Trumfy: {house}',
+  blNobody: 'Všichni pasovali. Tentokrát bez bodů.', blLost: 'Vyhrávají Levý a Pravý.', blFollow: 'Musíš přiznat vynesený dům.', blHigher: 'Musíš ten trumf přebít, a máš čím.',
+  blTrumpIt: 'Tenhle dům už nemáš, takže musíš hrát trumf.', blHint: 'Já bych řekla: {call}.', blUp: 'otevřená karta', blTrick: 'tento zdvih', blLeftHand: 'karty hráče Levý',
+  blRightHand: 'karty hráče Pravý', blUs: 'vaše zdvihy', blThem: 'jejich zdvihy', shPoints: 'Body za karty', shGame: 'Herní body', shProjects: 'Projekty', shHand: 'Tato hra',
+  shMatch: 'Zápas', shMade: 'Závazek splněn. Každý tým si nechává své body.', shMissed: 'Závazek nesplněn. Druhý tým bere všechno.', shSweep: 'Kaboot! Všech osm zdvihů.',
+  shHokum: 'Hokum: 162 bodů za karty děleno deseti je 16.', shSun: 'Sun: 130 bodů za karty krát dvě a děleno deseti je 26.',
+
   g: {
     klondike: {
       n: 'Klondike', s: 'Klasika. Lízání po 1 nebo po 3.',
@@ -137,6 +149,18 @@ export default {
         'Osmička se hodí na všechno. Zahraj ji a zvol další dům.',
         'Nemáš co zahrát? Lízni si jednu kartu. Když to jde, zahraj ji. Když ne, tvůj tah končí.',
         'Když nikdo nemůže hrát a není co lízat, vyhrává ten, kdo má v ruce méně karet.'],
+    },
+    balot: {
+      n: 'Balot', s: 'Oblíbená hra v Saúdské Arábii. Ty a Dog proti dvěma.',
+      r: ['Dva proti dvěma, Dog sedí naproti tobě. 32 karet, od Sedmičky po Eso, osm pro každého. Pokračuje vždy hráč vpravo.',
+        'Nejdřív dostane každý pět karet a jedna se otočí. Když jsi na řadě, pasuj, nebo si ji vezmi: jako Hokum, a její dům budou trumfy, nebo jako Sun, bez trumfů. Sun přebíjí Hokum.',
+        'Když pasují všichni čtyři, ve druhém kole můžeš jmenovat kterýkoli jiný dům. V prvním kole smějí poslední dva hráči říct i Ashkal: je to Sun a otevřená karta jde jejich spoluhráči. Ne ale, když je to Eso.',
+        'Přiznej vynesený dům. Když to v Hokum nejde, musíš hrát trumf, a trumf soupeře přebít, pokud můžeš. Když má zdvih jistý tvůj spoluhráč, zahoď, co chceš.',
+        'Síla: Eso, Desítka, Král, Dáma, Kluk, Devítka, Osmička, Sedmička. V trumfech: Kluk, Devítka, Eso, Desítka, Král, Dáma, Osmička, Sedmička.',
+        'Projekty se hlásí za tebe. Tři karty za sebou jsou Siri, čtyři Padesát. Pět za sebou nebo čtyři Esa, Králové, Dámy, Kluci či Desítky jsou Sto. Čtyři Esa v Sun jsou Čtyři sta. Boduje jen tým s nejlepším projektem.',
+        'Trumfový Král a Dáma v jedné ruce jsou Balot za 2 body.',
+        'Tým, který hlásil, musí ten druhý aspoň dorovnat. Když to nezvládne, bere druhý tým všechno. Všech osm zdvihů je Kaboot: 25 bodů v Hokum, 44 v Sun.',
+        'Vyhrává, kdo má první 152. Pravidla se dům od domu liší a u tohoto stolu se hraje bez flekování.'],
     },
   },
 };

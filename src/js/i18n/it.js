@@ -1,7 +1,7 @@
 // Italiano
 export default {
   title: 'La sala da gioco di Dog',
-  desc: 'Otto giochi di carte con Dog su ogni carta. Gratis, senza account e senza tracciamento.',
+  desc: 'Nove giochi di carte con Dog su ogni carta, e Dog che ti insegna le regole e i conti. Gratis, senza account e senza tracciamento.',
   noscript: 'La sala da gioco di Dog ha bisogno di JavaScript per distribuire le carte.',
   skip: 'Vai alle carte',
   home: 'Home di catnamed.dog',
@@ -74,6 +74,19 @@ export default {
   e8Blocked: 'Nessuno può giocare. Vince chi ha meno carte.', e8House: 'Casa in gioco: {house}',
   youWin: 'Hai vinto.', dogWins: 'Ha vinto Dog.', tie: 'Pareggio.',
 
+  // Balot and the lesson button
+  learn: 'Impara con Dog', learnFail: 'La lezione non si è caricata. Riprova.', oMatch: 'Ai 152', oHand: 'Una mano', dBalot: 'Sei il mio compagno. Cerca di starmi dietro.',
+  dBalotWin: 'Ti ho portato io. Con garbo.', dBalotLost: 'Stavo pensando alla cena.', stUs: 'Tu e Dog', stThem: 'Sinistra e Destra', stCall: 'Contratto', blYou: 'Tu', blDog: 'Dog',
+  blLeft: 'Sinistra', blRight: 'Destra', blDealer: 'mazziere', blSun: 'Sun', blHokum: 'Hokum', blHokumOf: 'Hokum: {house}', blAshkal: 'Ashkal', blKeep: 'Tieni Hokum: {house}',
+  blNext: 'Mano successiva', blSheet: 'Foglio dei punti', blCall: 'Tocca a te dichiarare.', blSays: '{who}: {what}.', blTakes: 'Presa a {who}.', blYours: 'La presa è tua.',
+  blShows: '{who}: {what}, {n} punti.', blBalot: 'Balot per {who}! 2 punti.', blSiri: 'Siri', blFifty: 'Cinquanta', blHundred: 'Cento', blFour: 'Quattrocento',
+  blTrumpIs: 'Briscola: {house}', blNobody: 'Hanno passato tutti. Stavolta niente punti.', blLost: 'Vincono Sinistra e Destra.', blFollow: 'Devi rispondere alla casa giocata.',
+  blHigher: 'Devi superare quella briscola, e puoi farlo.', blTrumpIt: 'Non hai più quella casa, quindi devi giocare briscola.', blHint: 'Io direi: {call}.', blUp: 'carta scoperta',
+  blTrick: 'questa presa', blLeftHand: 'mano di Sinistra', blRightHand: 'mano di Destra', blUs: 'le vostre prese', blThem: 'le loro prese', shPoints: 'Punti delle carte',
+  shGame: 'Punti partita', shProjects: 'Progetti', shHand: 'Questa mano', shMatch: 'Partita', shMade: 'Contratto riuscito. Ogni squadra tiene i suoi punti.',
+  shMissed: 'Contratto fallito. L’altra squadra prende tutto.', shSweep: 'Kaboot! Tutte e otto le prese.', shHokum: 'Hokum: 162 punti delle carte, divisi per dieci, fanno 16.',
+  shSun: 'Sun: 130 punti delle carte, raddoppiati e divisi per dieci, fanno 26.',
+
   g: {
     klondike: {
       n: 'Klondike', s: 'Il classico. Si pesca 1 carta o 3.',
@@ -136,6 +149,18 @@ export default {
         'Gli Otto sono jolly. Giocane uno e scegli la prossima casa.',
         'Niente da giocare? Pesca una carta. Giocala se puoi. Altrimenti passi il turno.',
         'Se nessuno può giocare e non c’è più niente da pescare, vince la mano più piccola.'],
+    },
+    balot: {
+      n: 'Balot', s: 'Il preferito dei sauditi. Tu e Dog contro due.',
+      r: ['Due contro due, con Dog di fronte a te. 32 carte, dal Sette all’Asso, otto a testa. Il turno passa a destra.',
+        'Prima cinque carte a testa, e una viene scoperta. Al tuo turno passa o prendila: come Hokum, e la sua casa diventa briscola, o come Sun, senza briscola. Sun batte Hokum.',
+        'Se passano tutti e quattro, in un secondo giro puoi nominare qualsiasi altra casa. Nel primo giro gli ultimi due possono anche dire Ashkal: è un Sun, e la carta scoperta va al loro compagno. Non se è un Asso.',
+        'Rispondi alla casa giocata. In Hokum, se non puoi, devi giocare briscola e superare quella dell’avversario se ci riesci. Se la presa è già sicura per il tuo compagno, gioca quello che vuoi.',
+        'Forza: Asso, Dieci, Re, Donna, Fante, Nove, Otto, Sette. Nella briscola: Fante, Nove, Asso, Dieci, Re, Donna, Otto, Sette.',
+        'I progetti vengono dichiarati per te. Tre carte in fila sono un Siri, quattro un Cinquanta. Cinque in fila, o quattro Assi, Re, Donne, Fanti o Dieci, sono un Cento. Quattro Assi in Sun sono un Quattrocento. Segna solo la squadra con il progetto migliore.',
+        'Il Re e la Donna di briscola nella stessa mano sono il Balot, che vale 2 punti.',
+        'La squadra che ha dichiarato deve almeno pareggiare con l’altra. Se non ce la fa, l’altra prende tutto. Tutte e otto le prese sono un Kaboot: 25 punti in Hokum, 44 in Sun.',
+        'Vince chi arriva per primo a 152. Le regole cambiano da casa a casa, e a questo tavolo non si raddoppia.'],
     },
   },
 };

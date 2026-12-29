@@ -1,7 +1,7 @@
 // Deutsch
 export default {
   title: 'Dogs Kartenzimmer',
-  desc: 'Acht Kartenspiele mit Dog auf jeder Karte. Kostenlos, ohne Konto, ohne Tracking.',
+  desc: 'Neun Kartenspiele mit Dog auf jeder Karte, und Dog erklärt dir die Regeln und die Mathematik. Kostenlos, ohne Konto, ohne Tracking.',
   noscript: 'Dogs Kartenzimmer braucht JavaScript, um die Karten auszuteilen.',
   skip: 'Zu den Karten springen',
   home: 'Startseite von catnamed.dog',
@@ -75,6 +75,19 @@ export default {
   e8Blocked: 'Niemand kann spielen. Wer weniger Karten hat, gewinnt.', e8House: 'Haus im Spiel: {house}',
   youWin: 'Du gewinnst.', dogWins: 'Dog gewinnt.', tie: 'Unentschieden.',
 
+  // Balot and the lesson button
+  learn: 'Lernen mit Dog', learnFail: 'Die Lektion wurde nicht geladen. Versuch es noch einmal.', oMatch: 'Bis 152', oHand: 'Ein Blatt', dBalot: 'Du bist mein Partner. Versuch mitzuhalten.',
+  dBalotWin: 'Ich habe dich getragen. Ganz sanft.', dBalotLost: 'Ich war in Gedanken beim Abendessen.', stUs: 'Du und Dog', stThem: 'Links und Rechts', stCall: 'Vertrag', blYou: 'Du',
+  blDog: 'Dog', blLeft: 'Links', blRight: 'Rechts', blDealer: 'gibt', blSun: 'Sun', blHokum: 'Hokum', blHokumOf: 'Hokum: {house}', blAshkal: 'Ashkal', blKeep: 'Bei Hokum bleiben: {house}',
+  blNext: 'Nächstes Blatt', blSheet: 'Punktezettel', blCall: 'Du bist mit Ansagen dran.', blSays: '{who}: {what}.', blTakes: 'Stich für {who}.', blYours: 'Dein Stich.',
+  blShows: '{who}: {what}, {n} Punkte.', blBalot: 'Balot für {who}! 2 Punkte.', blSiri: 'Siri', blFifty: 'Fünfzig', blHundred: 'Hundert', blFour: 'Vierhundert', blTrumpIs: 'Trumpf: {house}',
+  blNobody: 'Alle haben gepasst. Diesmal keine Punkte.', blLost: 'Links und Rechts gewinnen.', blFollow: 'Du musst das ausgespielte Haus bedienen.',
+  blHigher: 'Du musst diesen Trumpf überbieten, und du kannst es.', blTrumpIt: 'Du hast dieses Haus nicht mehr, also musst du trumpfen.', blHint: 'Ich würde sagen: {call}.',
+  blUp: 'offene Karte', blTrick: 'dieser Stich', blLeftHand: 'Blatt von Links', blRightHand: 'Blatt von Rechts', blUs: 'eure Stiche', blThem: 'ihre Stiche', shPoints: 'Kartenpunkte',
+  shGame: 'Spielpunkte', shProjects: 'Projekte', shHand: 'Dieses Blatt', shMatch: 'Partie', shMade: 'Vertrag erfüllt. Jedes Team behält seine Punkte.',
+  shMissed: 'Vertrag verfehlt. Das andere Team bekommt alles.', shSweep: 'Kaboot! Alle acht Stiche.', shHokum: 'Hokum: 162 Kartenpunkte, geteilt durch zehn, ergeben 16.',
+  shSun: 'Sun: 130 Kartenpunkte, verdoppelt und geteilt durch zehn, ergeben 26.',
+
   g: {
     klondike: {
       n: 'Klondike', s: 'Der Klassiker. 1 oder 3 ziehen.',
@@ -137,6 +150,18 @@ export default {
         'Achten passen immer. Spiel eine und wünsch dir das nächste Haus.',
         'Kein Zug möglich? Zieh eine Karte. Spiel sie, wenn es geht. Wenn nicht, ist dein Zug vorbei.',
         'Kann niemand spielen und ist nichts mehr zu ziehen, gewinnt die kleinere Hand.'],
+    },
+    balot: {
+      n: 'Balot', s: 'Das Lieblingsspiel in Saudi-Arabien. Du und Dog gegen zwei.',
+      r: ['Zwei gegen zwei, Dog sitzt dir gegenüber. 32 Karten, Sieben bis Ass, acht für jeden. Es geht rechts herum weiter.',
+        'Zuerst bekommt jeder fünf Karten, eine wird aufgedeckt. Wenn du dran bist, passt du oder nimmst sie: als Hokum, dann wird ihr Haus Trumpf, oder als Sun, ganz ohne Trumpf. Sun sticht Hokum.',
+        'Passen alle vier, darfst du in einer zweiten Runde jedes andere Haus nennen. In der ersten Runde dürfen die letzten beiden auch Ashkal sagen: Das ist ein Sun, und die offene Karte geht an ihren Partner. Nur nicht, wenn sie ein Ass ist.',
+        'Bediene das ausgespielte Haus. Kannst du das bei Hokum nicht, musst du trumpfen und den Trumpf eines Gegners überbieten, wenn es geht. Ist der Stich deinem Partner sicher, wirf ab, was du willst.',
+        'Stärke: Ass, Zehn, König, Dame, Bube, Neun, Acht, Sieben. Im Trumpf: Bube, Neun, Ass, Zehn, König, Dame, Acht, Sieben.',
+        'Projekte werden für dich angesagt. Drei Karten in Folge sind ein Siri, vier ein Fünfzig. Fünf in Folge oder vier Asse, Könige, Damen, Buben oder Zehnen sind ein Hundert. Vier Asse bei Sun sind ein Vierhundert. Nur das Team mit dem besten Projekt bekommt Punkte.',
+        'König und Dame vom Trumpf in einer Hand sind das Balot und zählen 2 Punkte.',
+        'Das Team mit der Ansage muss das andere mindestens einholen. Sonst bekommt das andere alles. Alle acht Stiche sind ein Kaboot: 25 Punkte bei Hokum, 44 bei Sun.',
+        'Wer zuerst 152 hat, gewinnt. Hausregeln sind verschieden, und an diesem Tisch wird ohne Verdoppeln gespielt.'],
     },
   },
 };

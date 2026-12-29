@@ -1,7 +1,7 @@
 // Esperanto
 export default {
   title: 'La Kartĉambro de Dog',
-  desc: 'Ok kartludoj kun Dog sur ĉiu karto. Senpage ludebla, sen konto, nenio spurata.',
+  desc: 'Naŭ kartludoj kun Dog sur ĉiu karto, kaj Dog instruas al vi la regulojn kaj la matematikon. Senpage ludebla, sen konto, nenio spurata.',
   noscript: 'La Kartĉambro de Dog bezonas JavaScript por disdoni la kartojn.',
   skip: 'Salti al la kartoj',
   home: 'Ĉefpaĝo de catnamed.dog',
@@ -74,6 +74,19 @@ export default {
   e8Blocked: 'Neniu povas ludi. Venkas tiu kun malplej da kartoj.', e8House: 'Domo en ludo: {house}',
   youWin: 'Vi venkis.', dogWins: 'Dog venkis.', tie: 'Egalrezulto.',
 
+  // Balot and the lesson button
+  learn: 'Lernu kun Dog', learnFail: 'La leciono ne ŝargiĝis. Provu denove.', oMatch: 'Ĝis 152', oHand: 'Unu mano', dBalot: 'Vi estas mia partnero. Provu sekvi min.',
+  dBalotWin: 'Mi portis vin. Milde.', dBalotLost: 'Mi pensis pri la vespermanĝo.', stUs: 'Vi kaj Dog', stThem: 'Maldekstra kaj Dekstra', stCall: 'Kontrakto', blYou: 'Vi', blDog: 'Dog',
+  blLeft: 'Maldekstra', blRight: 'Dekstra', blDealer: 'disdonanto', blSun: 'Sun', blHokum: 'Hokum', blHokumOf: 'Hokum: {house}', blAshkal: 'Ashkal', blKeep: 'Resti ĉe Hokum: {house}',
+  blNext: 'Sekva mano', blSheet: 'Poentfolio', blCall: 'Via vico anonci.', blSays: '{who}: {what}.', blTakes: 'Preno al {who}.', blYours: 'La preno estas via.',
+  blShows: '{who}: {what}, {n} poentoj.', blBalot: 'Balot por {who}! 2 poentoj.', blSiri: 'Siri', blFifty: 'Kvindek', blHundred: 'Cent', blFour: 'Kvarcent', blTrumpIs: 'Atutoj: {house}',
+  blNobody: 'Ĉiuj pasis. Ĉi-foje sen poentoj.', blLost: 'Maldekstra kaj Dekstra venkis.', blFollow: 'Vi devas sekvi la luditan domon.',
+  blHigher: 'Vi devas superi tiun atuton, kaj vi povas.', blTrumpIt: 'Vi ne plu havas tiun domon, do vi devas ludi atuton.', blHint: 'Mi dirus: {call}.', blUp: 'malfermita karto',
+  blTrick: 'ĉi tiu preno', blLeftHand: 'la mano de Maldekstra', blRightHand: 'la mano de Dekstra', blUs: 'viaj prenoj', blThem: 'iliaj prenoj', shPoints: 'Kartopoentoj',
+  shGame: 'Ludpoentoj', shProjects: 'Projektoj', shHand: 'Ĉi tiu mano', shMatch: 'Matĉo', shMade: 'Kontrakto plenumita. Ĉiu teamo konservas siajn poentojn.',
+  shMissed: 'Kontrakto malsukcesis. La alia teamo prenas ĉion.', shSweep: 'Kaboot! Ĉiuj ok prenoj.', shHokum: 'Hokum: 162 kartopoentoj, dividite per dek, donas 16.',
+  shSun: 'Sun: 130 kartopoentoj, duobligite kaj dividite per dek, donas 26.',
+
   g: {
     klondike: {
       n: 'Klondike', s: 'La klasikaĵo. Tiri 1 aŭ tiri 3.',
@@ -136,6 +149,18 @@ export default {
         'Okoj estas ĵokeroj. Ludu unu kaj nomu la sekvan domon.',
         'Nenio ludebla? Tiru unu karton. Ludu ĝin, se vi povas. Se ne, via vico pasas.',
         'Se neniu povas ludi kaj nenio restas por tiri, la pli malgranda mano venkas.'],
+    },
+    balot: {
+      n: 'Balot', s: 'La plej ŝatata en Sauda Arabio. Vi kaj Dog kontraŭ du.',
+      r: ['Du kontraŭ du, kun Dog kontraŭ vi ĉe la tablo. 32 kartoj, de Sepo ĝis Aso, po ok. La vico iras dekstren.',
+        'Unue ĉiu ricevas kvin kartojn, kaj unu estas malkovrata. En via vico pasu aŭ prenu ĝin: kiel Hokum, kaj ĝia domo iĝas atuto, aŭ kiel Sun, sen atutoj. Sun venkas Hokum.',
+        'Se ĉiuj kvar pasas, en dua rondo vi povas nomi iun ajn alian domon. En la unua rondo la du lastaj povas ankaŭ diri Ashkal: tio estas Sun, kaj la malfermita karto iras al ilia partnero. Sed ne, se ĝi estas Aso.',
+        'Sekvu la luditan domon. En Hokum, se vi ne povas, vi devas ludi atuton, kaj superi atuton de kontraŭulo, se vi povas. Se la preno jam certe estas de via partnero, ĵetu kion ajn.',
+        'Forto: Aso, Deko, Reĝo, Damo, Fanto, Naŭo, Oko, Sepo. Ĉe atutoj: Fanto, Naŭo, Aso, Deko, Reĝo, Damo, Oko, Sepo.',
+        'La projektoj estas anoncataj por vi. Tri sinsekvaj kartoj estas Siri, kvar estas Kvindek. Kvin sinsekvaj, aŭ kvar Asoj, Reĝoj, Damoj, Fantoj aŭ Dekoj, estas Cent. Kvar Asoj en Sun estas Kvarcent. Nur la teamo kun la plej bona projekto ricevas poentojn.',
+        'La atuta Reĝo kaj Damo en unu mano estas la Balot, kiu valoras 2 poentojn.',
+        'La teamo, kiu anoncis, devas almenaŭ egali la alian. Se ne, la alia teamo prenas ĉion. Ĉiuj ok prenoj estas Kaboot: 25 poentoj en Hokum, 44 en Sun.',
+        'Venkas, kiu unue atingas 152. La hejmaj reguloj varias, kaj ĉe ĉi tiu tablo oni ne duobligas.'],
     },
   },
 };
