@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { watch, open, ready, state, said, tap, balotAt, save } from './helpers.mjs';
+import { LOCALES } from '../scripts/locales.mjs';
 
 let bad;
 test.beforeEach(async ({ page }) => { bad = watch(page); });
@@ -128,5 +129,17 @@ for (const [w, h] of [[320, 640], [390, 780], [740, 360], [1440, 900]]) test('Ba
       return { page: document.documentElement.scrollWidth - document.documentElement.clientWidth, out: [...tags, ...cards].filter(c => c.left < f.left - 1 || c.right > f.right + 1 || c.bottom > f.bottom + 1).length, clash: tags.filter((a, i) => tags.some((b, j) => j > i && cross(a, b))).length };
     });
     expect(r, path + ' at ' + w).toEqual({ page: 0, out: 0, clash: 0 });
+  }
+});
+
+test('Balot: on a small phone the whole score sheet is in view when it opens', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  const done = await balotAt(s => s.phase === 'done' && !!s.sheet && !s.sheet.none, { score: [40, 31], n: 3 });
+  for (const { path } of LOCALES) {
+    await seat(page, done, { path });
+    await page.locator('.acts .pill').last().click();
+    const first = page.locator('dialog[open] .db p').first(), last = page.locator('dialog[open] .row .pill').last();
+    await expect(first).toBeInViewport({ ratio: 1 }); await expect(last).toBeInViewport({ ratio: 1 });
+    expect(await page.evaluate(() => { const d = document.querySelector('dialog[open]'); return d.scrollHeight - d.clientHeight; }), path + ' scrolls').toBeLessThanOrEqual(0);
   }
 });
