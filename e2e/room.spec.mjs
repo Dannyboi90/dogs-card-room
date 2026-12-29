@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { BASE, GAMES, NEAR, range, save, watch, open, ready, state, said, tap } from './helpers.mjs';
+import { BASE, GAMES, SOLO, NEAR, range, save, watch, open, ready, state, said, tap } from './helpers.mjs';
 import { LOCALES } from '../scripts/locales.mjs';
 
 let bad;
@@ -53,7 +53,7 @@ test.describe('editions', () => {
 
 test.describe('every game', () => {
   test.use(still);
-  for (const g of GAMES) {
+  for (const g of SOLO) {
     test(g + ': deal, legal move, rejected input, reset, switch and return', async ({ page }) => {
       await open(page, { game: g, settings: {} });
       await expect(page.locator('.card')).toHaveCount(COUNT[g]);
@@ -498,7 +498,7 @@ test.describe('layout', () => {
   test.use(still);
   const SIZES = [[320, 640], [390, 780], [430, 900], [768, 1024], [1024, 768], [1440, 900], [740, 360]];
   for (const [w, h] of SIZES) {
-    test('all eight tables fit at ' + w + ' x ' + h, async ({ page }) => {
+    test('all nine tables fit at ' + w + ' x ' + h, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });
       await open(page, { settings: {} });
       for (const g of GAMES) {

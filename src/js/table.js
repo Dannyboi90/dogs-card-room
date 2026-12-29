@@ -72,15 +72,16 @@ export class Table {
     for (const s of v.spots) {
       live.add(s.id);
       let e = this.spots.get(s.id);
-      if (!e) { e = el('div'); e.setAttribute('role', 'button'); e.append(el('span', 'ico')); this.spotBox.append(e); this.spots.set(s.id, e); }
+      if (!e) { e = el('div'); e.setAttribute('role', s.t === 'tag' ? 'note' : 'button'); e.append(el('span', 'ico')); this.spotBox.append(e); this.spots.set(s.id, e); }
       e._s = s; e._x = s.x; e._y = s.y; e._id = s.id; e.dataset.id = s.id;
-      e.className = 'spot ' + s.t + (s.on ? ' on' : '');
+      e.className = 'spot ' + s.t + (s.on ? ' on' : '') + (s.t === 'tag' ? ' ' + s.al + (s.now ? ' now' : '') : '');
       e.style.transform = at(s.x, s.y);
       e.style.backgroundImage = s.t === 'found' ? 'url("' + this.o.slot(s.s) + '")' : s.t === 'house' ? 'url("' + this.o.icon(s.s) + '")' : '';
-      e.firstChild.textContent = s.t === 'recycle' ? '↻' : s.n ? String(s.n) : '';
+      e.firstChild.textContent = s.t === 'tag' ? (s.pile ? '×' + s.n : this.o.spotLabel(s)) : s.t === 'recycle' ? '↻' : s.n ? String(s.n) : '';
+      e._cov = !!count[s.id]; // a spot under cards is not a stop of its own
+      if (s.t === 'tag') { if (s.pile) e.setAttribute('aria-label', this.o.spotLabel(s)); continue; } // a name beside a seat reads as plain text
       e.setAttribute('aria-label', this.o.spotLabel(s));
       e.setAttribute('aria-disabled', s.on ? 'false' : 'true');
-      e._cov = !!count[s.id]; // a spot under cards is not a stop of its own
       if (e._cov) e.setAttribute('aria-hidden', 'true'); else e.removeAttribute('aria-hidden');
     }
     for (const [id, e] of this.spots) if (!live.has(id)) { e.remove(); this.spots.delete(id); }
@@ -96,6 +97,7 @@ export class Table {
       if (e._x !== c.x || e._y !== c.y || (e._a && e._a.playState === 'running')) moving.push(e);
       e.classList.toggle('done', !!c.done);
       e.classList.toggle('on', !!c.on);
+      e.classList.toggle('dim', !!c.dim);
       e.setAttribute('aria-label', this.o.label(c, count[c.p]));
       e.setAttribute('aria-disabled', c.on ? 'false' : 'true');
     }
@@ -179,6 +181,11 @@ export class Table {
     return best;
   }
   focus(e) { if (!e) return; if (this.cur) this.cur.tabIndex = -1; e.tabIndex = 0; this.cur = e; e.focus(); }
+  wait() { // nothing here can be played yet: the table itself holds the focus until something can
+    this.felt.tabIndex = -1;
+    this.felt.addEventListener('blur', () => this.felt.removeAttribute('tabindex'), { once: true });
+    this.felt.focus({ preventScroll: true });
+  }
   elAt(p, i) {
     for (const e of this.cards.values()) if (e._c.p === p && e._c.i === i) return e;
     return this.spots.get(p) || null;

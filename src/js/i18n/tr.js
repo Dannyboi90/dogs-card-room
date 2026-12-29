@@ -1,7 +1,7 @@
 // Türkçe
 export default {
   title: 'Dog’un Kart Odası',
-  desc: 'Her kartta Dog’un yer aldığı sekiz kart oyunu. Ücretsiz, hesap yok, takip yok.',
+  desc: 'Her kartta Dog’un yer aldığı dokuz kart oyunu. Kuralları ve matematiği de Dog öğretiyor. Ücretsiz, hesap yok, takip yok.',
   noscript: 'Dog’un Kart Odası’nın kartları dağıtabilmesi için JavaScript gerekir.',
   skip: 'Kartlara geç',
   home: 'catnamed.dog ana sayfası',
@@ -75,6 +75,18 @@ export default {
   e8Blocked: 'Kimse oynayamıyor. Elinde en az kart olan kazanır.', e8House: 'Oyundaki ev: {house}',
   youWin: 'Sen kazandın.', dogWins: 'Dog kazandı.', tie: 'Berabere.',
 
+  // Balot and the lesson button
+  learn: 'Dog’la öğren', learnFail: 'Ders yüklenmedi. Tekrar dene.', oMatch: '152’ye kadar', oHand: 'Tek el', dBalot: 'Sen benim ortağımsın. Bana yetişmeye çalış.',
+  dBalotWin: 'Seni ben taşıdım. Nazikçe.', dBalotLost: 'Aklım akşam yemeğindeydi.', stUs: 'Sen ve Dog', stThem: 'Sol ve Sağ', stCall: 'Sözleşme', blYou: 'Sen', blDog: 'Dog', blLeft: 'Sol',
+  blRight: 'Sağ', blDealer: 'dağıtan', blSun: 'Sun', blHokum: 'Hokum', blHokumOf: 'Hokum: {house}', blAshkal: 'Ashkal', blKeep: 'Hokum’da kal: {house}', blNext: 'Sonraki el',
+  blSheet: 'Puan tablosu', blCall: 'Söz sende.', blSays: '{who}: {what}.', blTakes: 'Eli alan: {who}.', blYours: 'El senin.', blShows: '{who}: {what}, {n} puan.',
+  blBalot: 'Balot: {who}! 2 puan.', blSiri: 'Siri', blFifty: 'Elli', blHundred: 'Yüz', blFour: 'Dört Yüz', blTrumpIs: 'Koz: {house}', blNobody: 'Herkes pas dedi. Bu sefer puan yok.',
+  blLost: 'Sol ve Sağ kazandı.', blFollow: 'Oynanan eve uymak zorundasın.', blHigher: 'O kozu geçmek zorundasın, elinde geçecek kart var.',
+  blTrumpIt: 'O evden kartın kalmadı, koz oynamak zorundasın.', blHint: 'Ben olsam şunu derdim: {call}.', blUp: 'açık kart', blTrick: 'bu el', blLeftHand: 'Sol’un kartları',
+  blRightHand: 'Sağ’ın kartları', blUs: 'sizin elleriniz', blThem: 'onların elleri', shPoints: 'Kart puanı', shGame: 'Oyun puanı', shProjects: 'Projeler', shHand: 'Bu dağıtım',
+  shMatch: 'Maç', shMade: 'Sözleşme tuttu. Her takım kendi puanını alır.', shMissed: 'Sözleşme battı. Diğer takım her şeyi alır.', shSweep: 'Kaboot! Sekiz elin sekizi de.',
+  shHokum: 'Hokum: 162 kart puanı ona bölünür, 16 eder.', shSun: 'Sun: 130 kart puanı ikiyle çarpılıp ona bölünür, 26 eder.',
+
   g: {
     klondike: {
       n: 'Klondike', s: 'Klasik. 1 veya 3 kart çekilir.',
@@ -137,6 +149,18 @@ export default {
         'Sekizliler her karta uyar. Birini oyna ve sıradaki evi seç.',
         'Oynayacak kart yok mu? Bir kart çek. Oynanıyorsa oyna. Oynanmıyorsa sıra geçer.',
         'Kimse oynayamıyorsa ve çekecek kart kalmadıysa, elinde daha az kart olan kazanır.'],
+    },
+    balot: {
+      n: 'Balot', s: 'Suudilerin gözdesi. Sen ve Dog, iki kişiye karşı.',
+      r: ['İkiye iki oynanır, Dog tam karşında oturur. Yedili’den As’a 32 kart var, herkese sekiz tane. Sıra sağa geçer.',
+        'Önce herkese beş kart verilir ve bir kart açılır. Sıran gelince pas de ya da kartı al: Hokum dersen onun evi koz olur, Sun dersen koz olmaz. Sun, Hokum’u yener.',
+        'Dört kişi de pas derse ikinci turda başka herhangi bir evi söyleyebilirsin. İlk turda son iki oyuncu Ashkal da diyebilir: bu Sun’dır ve açık kart ortağına gider. Kart As ise olmaz.',
+        'Oynanan eve uy. Hokum’da uyamıyorsan koz oynamak ve mümkünse rakibin kozunu geçmek zorundasın. Eli ortağının alacağı kesinse istediğini at.',
+        'Güç sırası: As, Onlu, Papaz, Kız, Vale, Dokuzlu, Sekizli, Yedili. Kozda: Vale, Dokuzlu, As, Onlu, Papaz, Kız, Sekizli, Yedili.',
+        'Projeler senin yerine söylenir. Sıralı üç kart Siri, dört kart Elli’dir. Sıralı beş kart ya da dört As, Papaz, Kız, Vale veya Onlu Yüz eder. Sun’da dört As Dört Yüz’dür. Yalnızca en iyi projeye sahip takım puan alır.',
+        'Kozun Papazı ve Kızı aynı eldeyse buna Balot denir, 2 puandır.',
+        'Kartı alan takım en azından diğerine yetişmelidir. Yetişemezse diğer takım her şeyi alır. Sekiz elin hepsi Kaboot’tur: Hokum’da 25, Sun’da 44 puan.',
+        '152’ye ilk ulaşan kazanır. Ev kuralları değişir, bu masada ikiye katlama yoktur.'],
     },
   },
 };

@@ -1,7 +1,7 @@
 // Português (Brasil)
 export default {
   title: 'A sala de cartas da Dog',
-  desc: 'Oito jogos de cartas com a Dog em cada carta. Grátis, sem conta, sem rastreamento.',
+  desc: 'Nove jogos de cartas com a Dog em cada carta, e a Dog para ensinar as regras e a matemática. Grátis, sem conta, sem rastreamento.',
   noscript: 'A sala de cartas da Dog precisa de JavaScript para dar as cartas.',
   skip: 'Ir para as cartas',
   home: 'Início do catnamed.dog',
@@ -74,6 +74,18 @@ export default {
   e8Blocked: 'Ninguém consegue jogar. Ganha quem tiver menos cartas.', e8House: 'Casa em jogo: {house}',
   youWin: 'Você venceu.', dogWins: 'A Dog venceu.', tie: 'Empate.',
 
+  // Balot and the lesson button
+  learn: 'Aprenda com a Dog', learnFail: 'A lição não carregou. Tente de novo.', oMatch: 'Até 152', oHand: 'Uma mão', dBalot: 'Você é meu parceiro. Tente me acompanhar.',
+  dBalotWin: 'Eu carreguei você. Com delicadeza.', dBalotLost: 'Eu estava pensando no jantar.', stUs: 'Você e a Dog', stThem: 'Esquerda e Direita', stCall: 'Contrato', blYou: 'Você',
+  blDog: 'Dog', blLeft: 'Esquerda', blRight: 'Direita', blDealer: 'dá as cartas', blSun: 'Sun', blHokum: 'Hokum', blHokumOf: 'Hokum: {house}', blAshkal: 'Ashkal',
+  blKeep: 'Manter Hokum: {house}', blNext: 'Próxima mão', blSheet: 'Placar da mão', blCall: 'Sua vez de falar.', blSays: '{who}: {what}.', blTakes: 'Vaza para {who}.',
+  blYours: 'A vaza é sua.', blShows: '{who}: {what}, {n} pontos.', blBalot: 'Balot para {who}! 2 pontos.', blSiri: 'Siri', blFifty: 'Cinquenta', blHundred: 'Cem', blFour: 'Quatrocentos',
+  blTrumpIs: 'Trunfo: {house}', blNobody: 'Todos passaram. Desta vez, sem pontos.', blLost: 'Esquerda e Direita venceram.', blFollow: 'Você precisa seguir a casa que foi jogada.',
+  blHigher: 'Você precisa cobrir esse trunfo, e pode.', blTrumpIt: 'Você não tem mais essa casa, então precisa jogar trunfo.', blHint: 'Eu diria: {call}.', blUp: 'carta aberta',
+  blTrick: 'esta vaza', blLeftHand: 'mão da Esquerda', blRightHand: 'mão da Direita', blUs: 'vazas de vocês', blThem: 'vazas deles', shPoints: 'Pontos das cartas', shGame: 'Pontos do jogo',
+  shProjects: 'Projetos', shHand: 'Esta mão', shMatch: 'Partida', shMade: 'Contrato cumprido. Cada dupla fica com seus pontos.', shMissed: 'Contrato perdido. A outra dupla leva tudo.',
+  shSweep: 'Kaboot! As oito vazas.', shHokum: 'Hokum: 162 pontos das cartas, divididos por dez, dão 16.', shSun: 'Sun: 130 pontos das cartas, dobrados e divididos por dez, dão 26.',
+
   g: {
     klondike: {
       n: 'Klondike', s: 'O clássico. Comprando 1 ou 3.',
@@ -136,6 +148,18 @@ export default {
         'Os Oitos são curingas. Jogue um e escolha a próxima casa.',
         'Sem jogada? Compre uma carta. Jogue se puder. Se não, você passa a vez.',
         'Se ninguém consegue jogar e não há mais nada para comprar, ganha a mão menor.'],
+    },
+    balot: {
+      n: 'Balot', s: 'O favorito dos sauditas. Você e a Dog contra dois.',
+      r: ['Dois contra dois, com a Dog na sua frente. 32 cartas, do Sete ao Ás, oito para cada um. A vez passa para a direita.',
+        'Primeiro, cinco cartas para cada um, e uma é virada. Na sua vez, passe ou fique com ela: como Hokum, e a casa dela vira trunfo, ou como Sun, sem trunfo. Sun ganha de Hokum.',
+        'Se os quatro passarem, uma segunda rodada permite escolher qualquer outra casa. Na primeira, os dois últimos também podem dizer Ashkal: é um Sun, e a carta aberta vai para o parceiro deles. Menos quando é um Ás.',
+        'Siga a casa que foi jogada. No Hokum, se não puder, você precisa jogar trunfo e cobrir o trunfo do adversário, se conseguir. Se a vaza já é garantida para o seu parceiro, jogue o que quiser.',
+        'Força: Ás, Dez, Rei, Dama, Valete, Nove, Oito, Sete. No trunfo: Valete, Nove, Ás, Dez, Rei, Dama, Oito, Sete.',
+        'Os projetos são anunciados para você. Três cartas seguidas são um Siri, quatro são um Cinquenta. Cinco seguidas, ou quatro Ases, Reis, Damas, Valetes ou Dez, são um Cem. Quatro Ases no Sun são um Quatrocentos. Só pontua a dupla com o melhor projeto.',
+        'O Rei e a Dama de trunfo na mesma mão são o Balot, que vale 2 pontos.',
+        'A dupla que escolheu precisa pelo menos empatar com a outra. Se não conseguir, a outra leva tudo. As oito vazas são um Kaboot: 25 pontos no Hokum, 44 no Sun.',
+        'Vence quem chegar primeiro a 152. As regras mudam de casa para casa, e nesta mesa não se dobra a aposta.'],
     },
   },
 };

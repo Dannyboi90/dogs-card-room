@@ -1,7 +1,7 @@
 // Español (España)
 export default {
   title: 'La sala de cartas de Dog',
-  desc: 'Ocho juegos de cartas con Dog en cada carta. Gratis, sin cuenta y sin rastreo.',
+  desc: 'Nueve juegos de cartas con Dog en cada carta, y Dog para enseñarte las reglas y las cuentas. Gratis, sin cuenta y sin rastreo.',
   noscript: 'La sala de cartas de Dog necesita JavaScript para repartir las cartas.',
   skip: 'Saltar a las cartas',
   home: 'Inicio de catnamed.dog',
@@ -74,6 +74,19 @@ export default {
   e8Blocked: 'Nadie puede jugar. Gana quien tenga menos cartas.', e8House: 'Casa en juego: {house}',
   youWin: 'Has ganado.', dogWins: 'Ha ganado Dog.', tie: 'Empate.',
 
+  // Balot and the lesson button
+  learn: 'Aprende con Dog', learnFail: 'La lección no se ha cargado. Inténtalo otra vez.', oMatch: 'A 152', oHand: 'Una mano', dBalot: 'Eres mi pareja. Intenta seguirme el ritmo.',
+  dBalotWin: 'Te he llevado yo. Con cariño.', dBalotLost: 'Estaba pensando en la cena.', stUs: 'Tú y Dog', stThem: 'Izquierda y Derecha', stCall: 'Contrato', blYou: 'Tú', blDog: 'Dog',
+  blLeft: 'Izquierda', blRight: 'Derecha', blDealer: 'reparte', blSun: 'Sun', blHokum: 'Hokum', blHokumOf: 'Hokum: {house}', blAshkal: 'Ashkal', blKeep: 'Mantener Hokum: {house}',
+  blNext: 'Siguiente mano', blSheet: 'Hoja de puntos', blCall: 'Te toca hablar.', blSays: '{who}: {what}.', blTakes: 'Baza para {who}.', blYours: 'La baza es tuya.',
+  blShows: '{who}: {what}, {n} puntos.', blBalot: '¡Balot para {who}! 2 puntos.', blSiri: 'Siri', blFifty: 'Cincuenta', blHundred: 'Cien', blFour: 'Cuatrocientos',
+  blTrumpIs: 'Triunfos: {house}', blNobody: 'Han pasado todos. Esta vez no hay puntos.', blLost: 'Ganan Izquierda y Derecha.', blFollow: 'Tienes que seguir la casa con la que se ha salido.',
+  blHigher: 'Tienes que superar ese triunfo, y puedes.', blTrumpIt: 'No te queda esa casa, así que tienes que echar triunfo.', blHint: 'Yo diría: {call}.', blUp: 'carta abierta',
+  blTrick: 'esta baza', blLeftHand: 'la mano de Izquierda', blRightHand: 'la mano de Derecha', blUs: 'vuestras bazas', blThem: 'sus bazas', shPoints: 'Puntos de cartas',
+  shGame: 'Puntos de juego', shProjects: 'Proyectos', shHand: 'Esta mano', shMatch: 'Partida', shMade: 'Contrato cumplido. Cada equipo se queda con sus puntos.',
+  shMissed: 'Contrato fallido. El otro equipo se lo lleva todo.', shSweep: '¡Kaboot! Las ocho bazas.', shHokum: 'Hokum: 162 puntos de cartas entre diez son 16.',
+  shSun: 'Sun: 130 puntos de cartas, por dos y entre diez, son 26.',
+
   g: {
     klondike: {
       n: 'Klondike', s: 'El clásico. Robar 1 o robar 3.',
@@ -136,6 +149,18 @@ export default {
         'Los Ochos son comodines. Juega uno y elige la casa siguiente.',
         '¿No hay jugada? Roba una carta. Juégala si puedes. Si no, pasas turno.',
         'Si nadie puede jugar y no queda nada que robar, gana la mano con menos cartas.'],
+    },
+    balot: {
+      n: 'Balot', s: 'El favorito de Arabia Saudí. Tú y Dog contra dos.',
+      r: ['Dos contra dos, con Dog enfrente. 32 cartas, del Siete al As, ocho para cada uno. El turno pasa hacia la derecha.',
+        'Primero cinco cartas por cabeza, y una se descubre. Por turnos, pasa o quédatela: como Hokum, y su casa será triunfo, o como Sun, sin triunfos. Sun gana a Hokum.',
+        'Si pasan los cuatro, hay una segunda ronda para nombrar cualquier otra casa. En la primera, los dos últimos también pueden decir Ashkal: es Sun, y la carta abierta va para su pareja. Salvo si es un As.',
+        'Sigue la casa con la que se ha salido. En Hokum, si no puedes, tienes que echar triunfo y superar el del rival si puedes. Si la baza ya es segura para tu pareja, echa lo que quieras.',
+        'Fuerza: As, Diez, Rey, Reina, Jota, Nueve, Ocho, Siete. En triunfos: Jota, Nueve, As, Diez, Rey, Reina, Ocho, Siete.',
+        'Los proyectos se cantan solos. Tres seguidas son un Siri, y cuatro, un Cincuenta. Cinco seguidas, o cuatro Ases, Reyes, Reinas, Jotas o Dieces, son un Cien. Cuatro Ases en Sun son un Cuatrocientos. Solo puntúa el equipo con el mejor proyecto.',
+        'El Rey y la Reina de triunfos en una misma mano son el Balot, que vale 2 puntos.',
+        'El equipo que ha cantado debe, como mínimo, igualar al otro. Si no, el otro se lo lleva todo. Las ocho bazas son un Kaboot: 25 puntos en Hokum y 44 en Sun.',
+        'Gana quien llegue antes a 152. Las reglas cambian de casa en casa, y en esta mesa se juega sin doblar.'],
     },
   },
 };

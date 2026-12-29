@@ -52,8 +52,9 @@ room.append(h('div', { class: 'bar' }, bGames, modes), tools, h('div', { class: 
 const tool = (key, fn, extra = {}) => h('button', { class: 'pill', type: 'button', onclick: fn, ...extra }, T[key]);
 const bNew = tool('newDeal', () => askNew()), bRestart = tool('restart', () => newDeal({ restart: true }));
 const bUndo = tool('undo', undo), bHint = tool('hint', hint), bInspect = tool('inspect', openInspect);
-const bHelp = tool('help', openHelp, { 'aria-haspopup': 'dialog' }), bSet = tool('settings', openSettings, { 'aria-haspopup': 'dialog' });
-tools.append(bUndo, bHint, bNew, bRestart, bInspect, bHelp, bSet);
+const bLearn = tool('learn', openLearn, { 'aria-haspopup': 'dialog' }), bHelp = tool('help', openHelp, { 'aria-haspopup': 'dialog' }), bSet = tool('settings', openSettings, { 'aria-haspopup': 'dialog' });
+bLearn.classList.add('learn');
+tools.append(bLearn, bUndo, bHint, bNew, bRestart, bInspect, bHelp, bSet);
 
 function say(text) { status.textContent = text || ''; }
 function quote(text) { dogline.textContent = text ? '“' + text + '”' : ''; dogline.hidden = !text; }
@@ -64,7 +65,8 @@ const strip = x => { const z = { ...x }; delete z.ev; delete z.msg; delete z.k; 
 const slot = () => 'dcr:v1:' + G.id + ':' + G.opts.map(o => opt[o.k]).join('-');
 const save = () => { if (!store.set(slot(), { v: 1, st: start, s: strip(s), h: hist.slice(-300), o: opt }) && !warned) { warned = true; say(T.noSave); } };
 const width = () => Math.max(280, Math.floor(tableBox.clientWidth));
-const view = () => G.view(s, width(), { index: set.index });
+const sideways = matchMedia('(max-height:480px) and (orientation:landscape)'); // a phone on its side
+const view = () => G.view(s, width(), { index: set.index, tall: sideways.matches ? document.documentElement.clientHeight : 0 });
 const pileName = p => { if (!p) return ''; const [key, n] = G.pile(p); return key === 'pFound' ? fmt(T.pFound, { house: T.houses[n] }) : fmt(T[key], { n }); };
 
 const table = new Table(tableBox, {
@@ -84,7 +86,8 @@ const table = new Table(tableBox, {
   },
   spotLabel(sp) {
     if (sp.t === 'recycle') return T.hRecycle;
-    if (sp.t === 'house') return fmt(T.e8House, { house: T.houses[sp.s] });
+    if (sp.t === 'tag') return sp.pile ? pileName(sp.pile) + ': ' + sp.n : seatTag(sp);
+    if (sp.t === 'house') return fmt(G.id === 'balot' ? T.blTrumpIs : T.e8House, { house: T.houses[sp.s] });
     return sp.t === 'stock' ? pileName(sp.id) : fmt(T.emptyPile, { pile: pileName(sp.id) });
   },
   tap, bg: clearSel, esc: clearSel,
@@ -137,18 +140,21 @@ function updateBars() {
   modes.hidden = !G.opts.length;
   bUndo.hidden = !G.caps.undo; bHint.hidden = !G.caps.hint; bInspect.hidden = !G.caps.inspect;
   bUndo.setAttribute('aria-disabled', String(!hist.length));
-  stats.replaceChildren(...G.stats(s).flatMap(([k, v]) => [h('dt', {}, T[k]), h('dd', {}, String(v))]));
+  stats.replaceChildren(...G.stats(s).flatMap(([k, v]) => [h('dt', {}, T[k]), h('dd', {}, typeof v === 'object' ? phrase(v) : String(v))]));
   const list = (G.actions ? G.actions(s) : []).slice();
   if (G.plan && !ended && G.plan(s)) list.push({ id: 'finish', label: 'finish' });
-  syncButtons(acts, list.map(a => ({ key: a.id, cls: 'pill gold', label: T[a.label], run: () => action(a.id) })));
+  syncButtons(acts, list.map(a => ({ key: a.id, cls: 'pill gold', label: phrase(a), run: () => action(a.id) })));
+  if (list.length && document.activeElement === table.felt) acts.firstElementChild.focus({ preventScroll: true }); // the keyboard waited at the table for the next call
 }
-const optLabel = (k, v) => k === 'draw' ? T['oDraw' + v] : k === 'pairs' ? fmt(T.oPairs, { n: v }) : k === 'suits' ? (v === 1 ? T.oHouse1 : fmt(T.oHouses, { n: v })) : v === 9 ? T.oNine : T.oQuick;
+const phrase = a => fmt(T[a.label], { house: T.houses[a.q] }); // a button, a call or a contract, with its house if it has one
+const optLabel = (k, v) => k === 'to' ? (v === 152 ? T.oMatch : T.oHand) : k === 'draw' ? T['oDraw' + v] : k === 'pairs' ? fmt(T.oPairs, { n: v }) : k === 'suits' ? (v === 1 ? T.oHouse1 : fmt(T.oHouses, { n: v })) : v === 9 ? T.oNine : T.oQuick;
 
 function action(id) {
   if (id === 'finish') return runPlan();
-  if (id === 'next') return newDeal({ carry: s });
-  const ns = G.act(s, id, -1);
-  if (ns) commit(ns);
+  if (id === 'next') newDeal({ carry: s });
+  else if (id === 'sheet') return openSheet();
+  else { const ns = G.act(s, id, -1); if (ns) commit(ns); }
+  if (G.id === 'balot' && document.activeElement === document.body) { const b = acts.querySelector('.pill') || table.cur; if (b) b.focus({ preventScroll: true }); else table.wait(); } // the pressed call is gone: keep the keyboard at the table
 }
 
 // ---- playing -------------------------------------------------------------------------------
@@ -193,11 +199,13 @@ function commit(ns) {
   if (G.id === 'golf' && s.done) hist = []; // a finished hole is final
   save();
   if (G.id === 'eights') eightsNext();
+  if (G.id === 'balot') balotNext();
   return true;
 }
 
 function announce(ns) {
   if (G.id === 'eights') return sayEights(ns);
+  if (G.id === 'balot') return sayBalot(ns);
   if (ns.msg) return say(fmt(T[ns.msg], { card: cardName(ns.k ?? -1), n: ns.hole, score: ns.scores ? ns.scores[ns.scores.length - 1] : '' }));
   const flip = (ns.ev || []).find(e => e[0] === 'flip');
   say(flip && G.id !== 'tripeaks' ? fmt(T.turned, { card: cardName(G.id === 'spider' ? ns.map[flip[1]] : flip[1]) }) : '');
@@ -207,11 +215,11 @@ function finish(o) {
   ended = true;
   const wonCue = (s.ev || []).some(e => e[0] === 'win');
   if (o === 'won') {
-    const msg = G.id === 'pairs' ? fmt(T.pAll, { n: s.turns }) : G.id === 'eights' ? T.youWin : G.id === 'golf' ? T.gClear : fmt(T.wonIn, { n: s.moves });
+    const msg = G.id === 'pairs' ? fmt(T.pAll, { n: s.turns }) : G.id === 'eights' || G.id === 'balot' ? T.youWin : G.id === 'golf' ? T.gClear : fmt(T.wonIn, { n: s.moves });
     if (!wonCue) setTimeout(() => snd.cue('trill', table.felt, 0.8), 380);
-    showWin(msg, G.id === 'pairs' ? T.dPairsWin : G.id === 'eights' ? T.dYouWin : T.dWin);
-  } else if (o === 'lost') { if (G.id === 'eights') { say((s.blocked ? T.e8Blocked + ' ' : '') + T.dogWins); quote(T.dDogWins); } else { say(T.lost); quote(T.dLost); } }
-  else if (o === 'draw') { say(T.e8Blocked + ' ' + T.tie); quote(T.dTie); }
+    showWin(msg, G.id === 'pairs' ? T.dPairsWin : G.id === 'eights' ? T.dYouWin : G.id === 'balot' ? T.dBalotWin : T.dWin);
+  } else if (o === 'lost') { if (G.id === 'eights') { say((s.blocked ? T.e8Blocked + ' ' : '') + T.dogWins); quote(T.dDogWins); } else if (G.id === 'balot') { say(T.blLost); quote(T.dBalotLost); } else { say(T.lost); quote(T.dLost); } }
+  else if (o === 'draw') { say((G.id === 'eights' ? T.e8Blocked + ' ' : '') + T.tie); quote(T.dTie); }
   else if (o === 'end' && s.holes === 9) say(fmt(T.gCourse, { score: G.total(s) }));
   else if (o === 'hole' || o === 'end') ended = o === 'end';
 }
@@ -244,7 +252,7 @@ function hint() {
   const x = G.hint(s);
   if (x.none) return say(x.dead ? T.hintDead : T.hintNone);
   table.flash([x.i >= 0 ? table.elAt(x.p, x.i) : table.spots.get(x.p), x.to ? table.topOf(x.to) : null]);
-  say(fmt(T[x.why], { card: cardName(x.k ?? -1), card2: cardName(x.k2 ?? -1), pile: pileName(x.to) }));
+  say(fmt(T[x.why], { call: x.bid ? phrase(x.bid) : '', card: cardName(x.k ?? -1), card2: cardName(x.k2 ?? -1), pile: pileName(x.to) }));
 }
 
 function runPlan() {
@@ -293,6 +301,40 @@ function openHouse() {
   });
 }
 
+// ---- Balot: four seats, their calls, and the score sheet ------------------------------------
+const seatName = o => [T.blYou, T.blRight, T.blDog, T.blLeft][o];
+const callOf = c => c.b === 'pass' ? T.pass : c.b === 'sun' ? T.blSun : c.b === 'ashkal' ? T.blAshkal : fmt(T.blHokumOf, { house: T.houses[c.q] });
+const projectName = t => T[{ siri: 'blSiri', fifty: 'blFifty', hundred: 'blHundred', four: 'blFour' }[t]];
+const seatTag = sp => [[seatName(sp.seat), sp.deal ? T.blDealer : ''], [sp.say ? callOf(sp.say) : '', ...sp.calls.map(projectName)]].map(l => l.filter(Boolean).join(' · ')).filter(Boolean).join(sp.al === 'c' ? ' · ' : '\n'); // Left and Right share a row, so they get two short lines
+function balotNext() { // the table takes its next step after a pause, unless a new deal or another game came first
+  clearTimeout(dogT);
+  const ms = G.waiting(s); if (!ms) return;
+  const tk = ticket;
+  dogT = setTimeout(() => { if (tk === ticket && G.id === 'balot') { const ns = G.step(s); if (ns) commit(ns); } }, ms);
+}
+function sayBalot(ns) {
+  const L = ns.last; if (!L || G.over(ns)) return;
+  if (L.act === 'end') { if (!document.querySelector('dialog[open]')) openSheet(); return say((ns.sheet.sweep >= 0 ? T.shSweep + ' ' : '') + (ns.sheet.made ? T.shMade : T.shMissed)); }
+  if (L.act === 'none') return say(T.blNobody);
+  const who = L.who == null ? '' : seatName(L.who);
+  let m = L.act === 'bid' ? fmt(T.blSays, { who, what: callOf(L) }) : L.act === 'play' ? fmt(T.blSays, { who, what: cardName(L.k) }) : L.who === 0 ? T.blYours : fmt(T.blTakes, { who });
+  if (L.bal) m += ' ' + fmt(T.blBalot, { who });
+  if (L.show) m += ' ' + ns.show.map(p => fmt(T.blShows, { who: seatName(p.seat), what: projectName(p.type), n: p.v })).join(' ');
+  if (ns.turn === 0 && ns.trick.length < 4) m += ' ' + (ns.phase === 'bid' ? T.blCall : T.e8You);
+  say(m);
+}
+function openSheet() {
+  const x = s.sheet; if (!x || x.none) return;
+  dialog(T.blSheet, (body, d) => {
+    const row = (name, a, b, cls) => h('tr', cls ? { class: cls } : {}, h('th', { scope: 'row' }, name), h('td', {}, String(a)), h('td', {}, String(b))), two = (name, v, cls) => row(name, v[0], v[1], cls);
+    body.append(h('p', {}, fmt(T.blSays, { who: seatName(x.by), what: callOf({ b: x.trump < 0 ? 'sun' : 'hokum', q: x.trump }) }) + ' ' + (x.sweep >= 0 ? T.shSweep : x.made ? T.shMade : T.shMissed)),
+      h('table', { class: 'sheet' }, h('thead', {}, h('tr', {}, h('td', {}), h('th', { scope: 'col' }, T.stUs), h('th', { scope: 'col' }, T.stThem))),
+        h('tbody', {}, two(T.shPoints, x.raw), two(T.shGame, x.game), two(T.shProjects, x.proj), two(T.g.balot.n, x.bal), two(T.shHand, x.res, 'sum'), two(T.shMatch, s.score, 'sum'))),
+      h('p', { class: 'note' }, x.trump < 0 ? T.shSun : T.shHokum),
+      h('div', { class: 'row' }, G.over(s) ? null : h('button', { class: 'pill gold', type: 'button', autofocus: true, onclick: () => { d.close(); action('next'); } }, T.blNext), h('button', { class: 'pill', type: 'button', onclick: () => d.close() }, T.close)));
+  });
+}
+
 // ---- deals, modes, games ------------------------------------------------------------------
 function newDeal({ restart = false, carry = null } = {}) {
   ticket++; stopAuto(); clearTimeout(dogT); closeWin();
@@ -301,11 +343,12 @@ function newDeal({ restart = false, carry = null } = {}) {
   hist = []; sel = null; dests = []; ended = false; undone = false; saidEight = false;
   save();
   say('');
-  quote(set.first ? T.dFirst : G.id === 'pairs' ? T.dPairs : G.id === 'eights' ? T.dEights : '');
+  quote(set.first ? T.dFirst : G.id === 'pairs' ? T.dPairs : G.id === 'eights' ? T.dEights : G.id === 'balot' && s.n === 1 ? T.dBalot : '');
   if (set.first) { set.first = false; keep(); }
   offer.hidden = snd.isOn();
   updateBars();
   table.intro(view());
+  if (G.id === 'balot') balotNext();
 }
 
 function load(id, { fresh = false } = {}) {
@@ -326,15 +369,17 @@ function load(id, { fresh = false } = {}) {
     draw('instant');
     say(T.resumed);
     if (G.id === 'eights') eightsNext();
+    if (G.id === 'balot') balotNext();
   } else { if (got) store.del(slot()); start = null; newDeal(); }
 }
 
 function setMode(k, v) {
   if (opt[k] === v) return;
-  const go = () => { set.opts[G.id] = { ...opt, [k]: v }; keep(); load(G.id, { fresh: hist.length > 0 }); };
-  if (hist.length && !ended) confirmBox(T.askMode, go); else go(); // after the first action a mode change is a new game
+  const go = () => { set.opts[G.id] = { ...opt, [k]: v }; keep(); load(G.id, { fresh: started() }); };
+  if (started() && !ended) confirmBox(T.askMode, go); else go(); // after the first action a mode change is a new game
 }
-function askNew() { if (hist.length && !ended) confirmBox(T.askNew, () => newDeal()); else newDeal(); }
+const started = () => hist.length > 0 || !!(G.busy && G.busy(s)); // something would be lost
+function askNew() { if (started() && !ended) confirmBox(T.askNew, () => newDeal()); else newDeal(); }
 
 // ---- dialogs -------------------------------------------------------------------------------
 function dialog(title, build, cls = '') {
@@ -358,6 +403,15 @@ function openGames() {
   dialog(T.chooseGame, (body, d) => body.append(h('div', { class: 'gamelist' }, ...GAMES.map(g =>
     h('button', { class: 'gamebtn', type: 'button', 'aria-current': g.id === G.id ? 'true' : null, onclick: () => { d.close(); if (g.id !== G.id) load(g.id); } },
       h('strong', {}, T.g[g.id].n), h('span', {}, T.g[g.id].s))))));
+}
+let learning = false, lessonTries = 0;
+function openLearn() { // the lessons load the first time someone asks for one; a failed download is asked for again under a new address
+  if (learning) return;
+  learning = true;
+  const again = lessonTries ? '?retry=' + lessonTries : '', get = p => import(p + again);
+  Promise.all([get('./lesson.js'), get('./odds.js'), get('./i18n/lessons/' + LOC + '.js')])
+    .then(([m, odds, l]) => m.openLesson({ G, s, T, L: l.default, odds, h, fmt, dialog, asset, DECK, cardName, rint: cryptoInt, big: !!(table.v && table.v.M.big) }), () => { lessonTries++; say(T.learnFail); })
+    .finally(() => { learning = false; });
 }
 function openHelp() {
   dialog(T.g[G.id].n, body => {

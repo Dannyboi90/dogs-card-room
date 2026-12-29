@@ -1,7 +1,7 @@
 // English is the source edition. Every other edition carries the same keys.
 export default {
   title: 'Dog’s Card Room',
-  desc: 'Eight card games with Dog on every card. Free to play, no account, nothing tracked.',
+  desc: 'Nine card games with Dog on every card, and Dog to teach you the rules and the math. Free to play, no account, nothing tracked.',
   noscript: 'Dog’s Card Room needs JavaScript to deal the cards.',
   skip: 'Skip to the cards',
   home: 'catnamed.dog home',
@@ -9,10 +9,10 @@ export default {
   table: 'Card table. Arrow keys move between cards. Enter or Space selects and places. Escape cancels.',
 
   games: 'Games', chooseGame: 'Choose a game',
-  newDeal: 'New deal', restart: 'Restart', undo: 'Undo', hint: 'Hint', help: 'Help', settings: 'Settings',
+  newDeal: 'New deal', restart: 'Restart', undo: 'Undo', hint: 'Hint', learn: 'Learn with Dog', learnFail: 'The lesson didn’t load. Try again.', help: 'Help', settings: 'Settings',
   inspect: 'Inspect column', finish: 'Finish for me', pass: 'Pass', next: 'Next hole', close: 'Close', keep: 'Keep playing', turnBack: 'Turn both back',
 
-  oDraw1: 'Draw 1', oDraw3: 'Draw 3', oPairs: '{n} pairs', oHouse1: '1 house', oHouses: '{n} houses', oQuick: 'Quick round', oNine: 'Nine holes',
+  oDraw1: 'Draw 1', oDraw3: 'Draw 3', oPairs: '{n} pairs', oHouse1: '1 house', oHouses: '{n} houses', oQuick: 'Quick round', oNine: 'Nine holes', oMatch: 'To 152', oHand: 'One hand',
 
   sSound: 'Card sounds', sSoundLevel: 'Card sound level', sMusic: 'Music', sMusicLevel: 'Music level',
   sBack: 'Card back', backMidnight: 'Midnight', backKeeper: 'Keeper',
@@ -53,14 +53,14 @@ export default {
   dFirst: 'I shuffled. You’re welcome.', dUndo: 'I didn’t see a thing.', dWin: 'You did the work. I’ll sit on it.',
   dPairs: 'I hid each card twice. You’re welcome.', dPairsWin: 'I was supervising.', dEights: 'I deal. I also win. Usually.',
   dEight: 'New house. I live here now.', dDogWins: 'I’ll allow a rematch.', dYouWin: 'I let you. Mostly.', dTie: 'A tie. I accept half.',
-  dLost: 'The cards were tired. Deal again.',
+  dLost: 'The cards were tired. Deal again.', dBalot: 'You’re my partner. Try to keep up.', dBalotWin: 'I carried you. Gently.', dBalotLost: 'I was thinking about dinner.',
 
   privacy: 'Free to play. No account, no ads, no tracking. Your game is saved on this device only.',
   back: 'Back to catnamed.dog', sfx: 'Card sounds made with ElevenLabs.',
 
   stMoves: 'Moves', stStock: 'Stock', stPasses: 'Passes', stCells: 'Free cells', stPairs: 'Pairs', stTurns: 'Turns', stLeft: 'Cards left',
   stStreak: 'Streak', stRecycles: 'Recycles left', stRuns: 'Runs', stDeals: 'Deals left', stHole: 'Hole', stScore: 'Score',
-  stYou: 'Your cards', stDog: 'Dog’s cards',
+  stYou: 'Your cards', stDog: 'Dog’s cards', stUs: 'You and Dog', stThem: 'Left and Right', stCall: 'Contract',
 
   kRecycled: 'Waste turned over.', spNeedFill: 'Fill every column before you deal a new row.',
   tpNo: 'That card isn’t one above or one below.', pyNoRecycle: 'No recycles left.',
@@ -72,6 +72,13 @@ export default {
   e8NoPlay: 'That card doesn’t match the rank or the house.', e8Choose: 'Choose a house.', e8Named: 'You named {house}.',
   e8Drew: 'You drew the {card}.', e8DrewPass: 'You drew the {card}. No play, so you pass.', e8Pass: 'You pass.',
   e8Blocked: 'Nobody can play. Fewest cards wins.', e8House: 'House in play: {house}',
+  blYou: 'You', blDog: 'Dog', blLeft: 'Left', blRight: 'Right', blDealer: 'dealer', blSun: 'Sun', blHokum: 'Hokum', blHokumOf: 'Hokum: {house}', blAshkal: 'Ashkal', blKeep: 'Keep Hokum: {house}',
+  blNext: 'Next hand', blSheet: 'Score sheet', blCall: 'Your call.', blSays: '{who}: {what}.', blTakes: 'Trick to {who}.', blYours: 'Your trick.', blShows: '{who}: {what}, {n} points.', blBalot: 'Balot for {who}! 2 points.',
+  blSiri: 'Siri', blFifty: 'Fifty', blHundred: 'Hundred', blFour: 'Four Hundred', blTrumpIs: 'Trumps: {house}', blNobody: 'Everyone passed. No score this time.', blLost: 'Left and Right win.',
+  blFollow: 'You have to follow the house that was led.', blHigher: 'You have to beat that trump, and you can.', blTrumpIt: 'You’re out of that house, so you have to trump.', blHint: 'I’d say: {call}.',
+  blUp: 'open card', blTrick: 'this trick', blLeftHand: 'Left’s hand', blRightHand: 'Right’s hand', blUs: 'your tricks', blThem: 'their tricks',
+  shPoints: 'Card points', shGame: 'Game points', shProjects: 'Projects', shHand: 'This hand', shMatch: 'Match', shMade: 'Contract made. Each team keeps its points.', shMissed: 'Contract missed. The other team takes everything.',
+  shSweep: 'Kaboot! All eight tricks.', shHokum: 'Hokum: 162 card points, divided by ten, make 16.', shSun: 'Sun: 130 card points, doubled and divided by ten, make 26.',
   youWin: 'You win.', dogWins: 'Dog wins.', tie: 'It’s a draw.',
 
   g: {
@@ -136,6 +143,18 @@ export default {
         'Eights are wild. Play one and name the next house.',
         'No play? Draw one card. Play it if you can. If not, your turn passes.',
         'If nobody can play and nothing is left to draw, the smaller hand wins.'],
+    },
+    balot: {
+      n: 'Balot', s: 'The Saudi favorite. You and Dog against two.',
+      r: ['Two against two, with Dog across the table. 32 cards, Seven to Ace, eight each. Turns pass to the right.',
+        'Five cards each come first, and one is turned up. In turn, pass or take it: as Hokum, with its house as trumps, or as Sun, with no trumps. Sun beats Hokum.',
+        'If all four pass, a second round lets you name any other house. In the first round, the last two players may also call Ashkal: it’s Sun, and the open card goes to their partner. Not when it’s an Ace.',
+        'Follow the house that was led. In Hokum, if you can’t, you have to trump, and beat an opponent’s trump if you can. If your partner is sure to win the trick, throw what you like.',
+        'Strength: Ace, Ten, King, Queen, Jack, Nine, Eight, Seven. In trumps: Jack, Nine, Ace, Ten, King, Queen, Eight, Seven.',
+        'Projects are called for you. A run of three is a Siri, a run of four a Fifty. A run of five, or four Aces, Kings, Queens, Jacks or Tens, is a Hundred. Four Aces in Sun are a Four Hundred. Only the team with the best project scores.',
+        'The King and Queen of trumps in one hand are the Balot, worth 2 points.',
+        'The team that called must at least match the other. If it doesn’t, the other team takes everything. All eight tricks are a Kaboot: 25 points in Hokum, 44 in Sun.',
+        'First to 152 wins. House rules vary, and this table plays without doubling.'],
     },
   },
 };

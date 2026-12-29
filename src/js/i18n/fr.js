@@ -1,7 +1,7 @@
 // Français (France)
 export default {
   title: 'Le salon de cartes de Dog',
-  desc: 'Huit jeux de cartes avec Dog sur chaque carte. Gratuit, sans compte, sans pistage.',
+  desc: 'Neuf jeux de cartes avec Dog sur chaque carte, et Dog pour t’apprendre les règles et les maths. Gratuit, sans compte, sans pistage.',
   noscript: 'Le salon de cartes de Dog a besoin de JavaScript pour distribuer les cartes.',
   skip: 'Aller aux cartes',
   home: 'Accueil de catnamed.dog',
@@ -74,6 +74,18 @@ export default {
   e8Blocked: 'Personne ne peut jouer. La plus petite main l’emporte.', e8House: 'Maison en jeu : {house}',
   youWin: 'Tu as gagné.', dogWins: 'Dog a gagné.', tie: 'Égalité.',
 
+  // Balot and the lesson button
+  learn: 'Apprendre avec Dog', learnFail: 'La leçon n’a pas pu se charger. Réessaie.', oMatch: 'En 152', oHand: 'Une manche', dBalot: 'Tu es mon partenaire. Essaie de suivre.',
+  dBalotWin: 'Je t’ai porté. Délicatement.', dBalotLost: 'Je pensais au dîner.', stUs: 'Toi et Dog', stThem: 'Gauche et Droite', stCall: 'Contrat', blYou: 'Toi', blDog: 'Dog',
+  blLeft: 'Gauche', blRight: 'Droite', blDealer: 'donneur', blSun: 'Sun', blHokum: 'Hokum', blHokumOf: 'Hokum : {house}', blAshkal: 'Ashkal', blKeep: 'Garder Hokum : {house}',
+  blNext: 'Manche suivante', blSheet: 'Feuille de score', blCall: 'À toi de parler.', blSays: '{who} : {what}.', blTakes: 'Pli pour {who}.', blYours: 'Le pli est à toi.',
+  blShows: '{who} : {what}, {n} points.', blBalot: 'Balot pour {who} ! 2 points.', blSiri: 'Siri', blFifty: 'Cinquante', blHundred: 'Cent', blFour: 'Quatre Cents',
+  blTrumpIs: 'Atout : {house}', blNobody: 'Tout le monde a passé. Pas de points cette fois.', blLost: 'Gauche et Droite gagnent.', blFollow: 'Tu dois jouer la maison demandée.',
+  blHigher: 'Tu dois monter sur cet atout, et tu le peux.', blTrumpIt: 'Tu n’as plus cette maison, alors tu dois couper.', blHint: 'Je dirais : {call}.', blUp: 'carte ouverte',
+  blTrick: 'ce pli', blLeftHand: 'main de Gauche', blRightHand: 'main de Droite', blUs: 'vos plis', blThem: 'leurs plis', shPoints: 'Points de cartes', shGame: 'Points de jeu',
+  shProjects: 'Projets', shHand: 'Cette manche', shMatch: 'Partie', shMade: 'Contrat réussi. Chaque équipe garde ses points.', shMissed: 'Contrat chuté. L’autre équipe prend tout.',
+  shSweep: 'Kaboot ! Les huit plis.', shHokum: 'Hokum : 162 points de cartes, divisés par dix, font 16.', shSun: 'Sun : 130 points de cartes, doublés puis divisés par dix, font 26.',
+
   g: {
     klondike: {
       n: 'Klondike', s: 'Le classique. Pioche par 1 ou par 3.',
@@ -136,6 +148,18 @@ export default {
         'Les Huit sont des jokers. Joues-en un et annonce la maison suivante.',
         'Rien à jouer ? Pioche une carte. Joue-la si tu peux. Sinon, tu passes ton tour.',
         'Si personne ne peut jouer et qu’il n’y a plus rien à piocher, la plus petite main gagne.'],
+    },
+    balot: {
+      n: 'Balot', s: 'Le préféré des Saoudiens. Toi et Dog contre deux.',
+      r: ['Deux contre deux, avec Dog en face de toi. 32 cartes, du Sept à l’As, huit chacun. Le tour passe à droite.',
+        'D’abord cinq cartes chacun, puis une carte retournée. À ton tour, passe ou prends-la : en Hokum, et sa maison devient l’atout, ou en Sun, sans atout. Sun l’emporte sur Hokum.',
+        'Si les quatre passent, un second tour permet de nommer n’importe quelle autre maison. Au premier tour, les deux derniers peuvent aussi dire Ashkal : c’est un Sun, et la carte ouverte va à leur partenaire. Sauf si c’est un As.',
+        'Joue la maison demandée. En Hokum, si tu ne peux pas, tu dois couper, et monter sur l’atout adverse si tu le peux. Si ton partenaire est sûr de gagner le pli, joue ce que tu veux.',
+        'Force : As, Dix, Roi, Dame, Valet, Neuf, Huit, Sept. À l’atout : Valet, Neuf, As, Dix, Roi, Dame, Huit, Sept.',
+        'Les projets sont annoncés pour toi. Trois cartes qui se suivent font un Siri, quatre un Cinquante. Cinq qui se suivent, ou quatre As, Rois, Dames, Valets ou Dix, font un Cent. Quatre As en Sun font un Quatre Cents. Seule l’équipe qui a le meilleur projet marque.',
+        'Le Roi et la Dame d’atout dans la même main forment le Balot, qui vaut 2 points.',
+        'L’équipe qui a pris doit au moins égaler l’autre. Sinon, l’autre équipe prend tout. Les huit plis font un Kaboot : 25 points en Hokum, 44 en Sun.',
+        'La première équipe à 152 gagne. Les règles varient d’une table à l’autre ; ici, on joue sans contre.'],
     },
   },
 };

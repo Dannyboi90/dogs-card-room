@@ -1,7 +1,7 @@
 // Latina
 export default {
   title: 'Conclave Chartarum Dog',
-  desc: 'Octo ludi chartarum, Dog in omni charta. Gratis luditur, nullum nomen dandum, nihil vestigatur.',
+  desc: 'Novem ludi chartarum, Dog in omni charta, quae et leges et rationes te docet. Gratis luditur, nullum nomen dandum, nihil vestigatur.',
   noscript: 'Conclave Chartarum Dog JavaScript requirit ut chartae distribuantur.',
   skip: 'Ad chartas transili',
   home: 'catnamed.dog: pagina prima',
@@ -75,6 +75,18 @@ export default {
   e8Blocked: 'Nemo ludere potest. Vincit qui pauciores chartas habet.', e8House: 'Domus in ludo: {house}',
   youWin: 'Vicisti.', dogWins: 'Dog vicit.', tie: 'Ludus par est.',
 
+  // Balot and the lesson button
+  learn: 'Disce cum Dog', learnFail: 'Lectio non venit. Iterum tempta.', oMatch: 'Usque ad 152', oHand: 'Una manus', dBalot: 'Socius meus es. Conare me sequi.',
+  dBalotWin: 'Ego te portavi. Molliter.', dBalotLost: 'De cena cogitabam.', stUs: 'Tu et Dog', stThem: 'Sinister et Dexter', stCall: 'Pactum', blYou: 'Tu', blDog: 'Dog', blLeft: 'Sinister',
+  blRight: 'Dexter', blDealer: 'distributor', blSun: 'Sun', blHokum: 'Hokum', blHokumOf: 'Hokum: {house}', blAshkal: 'Ashkal', blKeep: 'Mane in Hokum: {house}', blNext: 'Manus sequens',
+  blSheet: 'Tabula punctorum', blCall: 'Tuum est nuntiare.', blSays: '{who}: {what}.', blTakes: 'Captum habet {who}.', blYours: 'Captum tuum est.', blShows: '{who}: {what}, puncta {n}.',
+  blBalot: 'Balot habet {who}! 2 puncta.', blSiri: 'Siri', blFifty: 'Quinquaginta', blHundred: 'Centum', blFour: 'Quadringenti', blTrumpIs: 'Domus regnans: {house}',
+  blNobody: 'Omnes transierunt. Nunc nulla puncta.', blLost: 'Sinister et Dexter vicerunt.', blFollow: 'Domum positam sequi debes.', blHigher: 'Chartam regnantem superare debes, et potes.',
+  blTrumpIt: 'Ea domus tibi deest; ergo regnantem pone.', blHint: 'Ego dicerem: {call}.', blUp: 'charta aperta', blTrick: 'hoc captum', blLeftHand: 'manus Sinistri',
+  blRightHand: 'manus Dextri', blUs: 'capta vestra', blThem: 'capta eorum', shPoints: 'Puncta chartarum', shGame: 'Puncta ludi', shProjects: 'Proposita', shHand: 'Haec manus',
+  shMatch: 'Certamen', shMade: 'Pactum servatum est. Utraque pars puncta sua tenet.', shMissed: 'Pactum fractum est. Altera pars omnia capit.', shSweep: 'Kaboot! Omnia octo capta.',
+  shHokum: 'Hokum: 162 puncta chartarum per decem divisa faciunt 16.', shSun: 'Sun: 130 puncta chartarum duplicata et per decem divisa faciunt 26.',
+
   g: {
     klondike: {
       n: 'Klondike', s: 'Ludus ille notissimus. Sume 1 vel 3.',
@@ -137,6 +149,18 @@ export default {
         'Ogdoades (8) semper ludi possunt. Lude unam et domum proximam nomina.',
         'Nihil ludere potes? Sume unam chartam. Lude eam si potes. Si non, transis.',
         'Si nemo ludere potest neque quicquam sumendum restat, manus minor vincit.'],
+    },
+    balot: {
+      n: 'Balot', s: 'Ludus Saudianis carissimus. Tu et Dog contra duos.',
+      r: ['Duo contra duos; Dog adversus te sedet. 32 chartae ab Heptade ad Monadem, octo cuique. Vices ad dextram transeunt.',
+        'Primum quinque chartae cuique dantur et una aperitur. Vice tua transi aut eam sume: ut Hokum, et domus eius regnat, aut ut Sun, ubi nulla domus regnat. Sun vincit Hokum.',
+        'Si omnes quattuor transeunt, in altera vice quamlibet aliam domum nominare licet. In prima vice duo ultimi etiam Ashkal dicere possunt: id est Sun, et charta aperta socio datur. Non tamen si Monas est.',
+        'Domum positam sequere. In Hokum, si non potes, regnantem pone, et regnantem adversarii supera, si potes. Si socius captum certe habebit, quidvis pone.',
+        'Vires: Monas, Decas, Rex, Regina, Eques, Enneas, Ogdoas, Heptas. In domo regnante: Eques, Enneas, Monas, Decas, Rex, Regina, Ogdoas, Heptas.',
+        'Proposita pro te nuntiantur. Tres chartae continuae sunt Siri, quattuor Quinquaginta. Quinque continuae, aut quattuor Monades, Reges, Reginae, Equites, Decades, sunt Centum. Quattuor Monades in Sun sunt Quadringenti. Sola pars quae optimum propositum habet puncta accipit.',
+        'Rex et Regina domus regnantis in una manu sunt Balot et valent 2 puncta.',
+        'Pars quae nuntiavit alteram saltem aequare debet. Si non potest, altera omnia capit. Omnia octo capta sunt Kaboot: 25 puncta in Hokum, 44 in Sun.',
+        'Vincit qui primus ad 152 pervenit. Leges domesticae variant, et in hac mensa puncta non duplicantur.'],
     },
   },
 };
