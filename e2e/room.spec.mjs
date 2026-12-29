@@ -359,7 +359,7 @@ test.describe('toolbar buttons while the table redraws', () => {
 
 test.describe('motion and sound', () => {
   test('a new deal animates and any input skips it without dealing twice', async ({ page }) => {
-    await page.goto(BASE);
+    await page.goto(BASE, { waitUntil: 'commit' }); // start watching before the page finishes loading: the deal is over within a few seconds
     await page.waitForFunction(() => globalThis.__room && globalThis.__room.table.busy);
     await expect(page.locator('.ghost')).toHaveCount(1);
     const f = await page.locator('#table').boundingBox();
@@ -429,10 +429,15 @@ test.describe('when the network drops something', () => {
   test('a card face that failed to load is fetched once more', async ({ page }) => {
     let n = 0;
     await page.route('**/deck/standard/KH.webp', r => (n++ ? r.continue() : r.abort()));
+    // The broken state lasts only until the retry, so the page records it; waiting to catch it in passing fails when the page opens slowly.
+    await page.addInitScript(() => {
+      globalThis.__faceErrors = 0;
+      document.addEventListener('error', e => { if (e.target instanceof HTMLImageElement && /KH\.webp/.test(e.target.src)) globalThis.__faceErrors++; }, true);
+    });
     await open(page, { game: 'klondike', storage: { [NEAR.klondike[0]]: NEAR.klondike[1] }, settings: {} }); // the King of Paws lies face up on the first column
-    await page.waitForFunction(() => { const f = globalThis.__room.table.elAt('t0', 0)._f; return f.complete && f.naturalWidth === 0; });
-    await page.waitForFunction(() => globalThis.__room.table.elAt('t0', 0)._f.naturalWidth > 0, null, { timeout: 8000 });
-    expect(n).toBeGreaterThanOrEqual(2);
+    await page.waitForFunction(() => globalThis.__room.table.elAt('t0', 0)._f.naturalWidth > 0, null, { timeout: 10000 });
+    expect(await page.evaluate(() => globalThis.__faceErrors)).toBeGreaterThanOrEqual(1); // the card's own image failed first
+    expect(n).toBeGreaterThanOrEqual(2); // and was asked for again
     bad.length = 0;
   });
 
