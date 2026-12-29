@@ -307,6 +307,56 @@ test.describe('secrecy and opponents', () => {
   });
 });
 
+// A button that is rebuilt between mouse-down and mouse-up never receives the click, and one rebuilt under the keyboard drops
+// the focus. Dog's turn, a deal or "Finish for me" can redraw the table in the middle of a press, so the toolbar keeps its
+// buttons across redraws. Here the redraw comes from the keyboard, which makes the order certain.
+test.describe('toolbar buttons while the table redraws', () => {
+  test.use(still);
+  const hold = async (page, target, across = 0.5) => { // press the mouse button on a control and keep it down
+    await target.scrollIntoViewIfNeeded();
+    const box = await target.boundingBox();
+    await page.mouse.move(box.x + box.width * across, box.y + box.height / 2);
+    await page.mouse.down();
+  };
+  const playFromKeyboard = async (page, p, i) => { // Enter on a card, without scrolling the held button away from the pointer
+    await page.evaluate(([p, i]) => globalThis.__room.table.elAt(p, i).focus({ preventScroll: true }), [p, i]);
+    await page.keyboard.press('Enter');
+  };
+
+  for (const [where, spot] of [['its name', '.pill.game'], ['its arrow', '.pill.game .gi']]) {
+    test('the games button held on ' + where + ' while a card is played still opens the menu', async ({ page }) => {
+      const hand = [0, 2], dog = [13, 14], pile = [1]; // an ace you can play on the Two of Paws
+      const st = { hand, dog, pile, stock: range(52).filter(k => ![...hand, ...dog, ...pile].includes(k)), suit: 0, turn: 'you', drew: 0, drawn: -1, need: 0, passes: 0, over: null, seed: 1, last: null };
+      await open(page, { game: 'eights', storage: { 'dcr:v1:eights:': save({ order: range(52), seed: 1 }, st) }, settings: {} });
+      await hold(page, page.locator(spot), 0.6);
+      await playFromKeyboard(page, 'hand', 0);
+      expect((await state(page)).turn).toBe('dog'); // the ace is down and the table has redrawn under the held button
+      await page.mouse.up();
+      await expect(page.locator('dialog[open] .gamebtn')).toHaveCount(GAMES.length);
+    });
+  }
+
+  test('a mode button held while a card is drawn still receives the click', async ({ page }) => {
+    await open(page, { settings: {} });
+    await hold(page, page.locator('.modes .pill', { hasText: 'Draw 3' }));
+    await playFromKeyboard(page, 'stock', 23);
+    expect((await state(page)).waste.length).toBe(1);
+    await page.mouse.up();
+    await expect(page.locator('dialog[open]')).toContainText('starts a new game'); // after the first action a mode change asks first
+  });
+
+  test('a mode chosen from the keyboard keeps the focus on its button', async ({ page }) => {
+    await open(page);
+    const d3 = page.locator('.modes .pill', { hasText: 'Draw 3' });
+    await d3.focus();
+    await page.keyboard.press('Enter');
+    await ready(page);
+    expect((await state(page)).draw).toBe(3);
+    await expect(d3).toBeFocused();
+    await expect(d3).toHaveAttribute('aria-pressed', 'true');
+  });
+});
+
 test.describe('motion and sound', () => {
   test('a new deal animates and any input skips it without dealing twice', async ({ page }) => {
     await page.goto(BASE);

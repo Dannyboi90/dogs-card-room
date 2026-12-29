@@ -110,18 +110,37 @@ function draw(mode, cues) {
   updateBars();
 }
 
+// Toolbar buttons outlive a redraw. One rebuilt while it is held down swallows the click (Dog's turn, a deal or
+// "Finish for me" can redraw in the middle of a press), and one rebuilt under the keyboard drops the focus.
+function syncButtons(box, items) {
+  const have = new Map([...box.children].map(b => [b.dataset.key, b]));
+  for (const [key, b] of have) if (!items.some(it => it.key === key)) b.remove();
+  let next = box.firstElementChild;
+  for (const it of items) {
+    let b = have.get(it.key);
+    if (!b) { b = h('button', { class: it.cls, type: 'button', 'data-key': it.key, onclick: () => b._run() }, it.label); box.insertBefore(b, next); }
+    else if (b === next) next = b.nextElementSibling;
+    else box.insertBefore(b, next);
+    b._run = it.run;
+    if (it.pressed != null) b.setAttribute('aria-pressed', String(it.pressed));
+  }
+}
+
+let namedGame = '';
 function updateBars() {
-  bGames.replaceChildren(h('span', { class: 'gi', 'aria-hidden': 'true' }, '▾'), T.g[G.id].n);
-  bGames.setAttribute('aria-label', T.games + ': ' + T.g[G.id].n);
-  modes.replaceChildren();
-  for (const o of G.opts) for (const v of o.v) modes.append(h('button', { class: 'pill seg', type: 'button', 'aria-pressed': String(opt[o.k] === v), onclick: () => setMode(o.k, v) }, optLabel(o.k, v)));
+  if (namedGame !== G.id) { // the label changes only with the game, so a held press on it survives a redraw too
+    namedGame = G.id;
+    bGames.replaceChildren(h('span', { class: 'gi', 'aria-hidden': 'true' }, '▾'), T.g[G.id].n);
+    bGames.setAttribute('aria-label', T.games + ': ' + T.g[G.id].n);
+  }
+  syncButtons(modes, G.opts.flatMap(o => o.v.map(v => ({ key: o.k + ':' + v, cls: 'pill seg', label: optLabel(o.k, v), pressed: opt[o.k] === v, run: () => setMode(o.k, v) }))));
   modes.hidden = !G.opts.length;
   bUndo.hidden = !G.caps.undo; bHint.hidden = !G.caps.hint; bInspect.hidden = !G.caps.inspect;
   bUndo.setAttribute('aria-disabled', String(!hist.length));
   stats.replaceChildren(...G.stats(s).flatMap(([k, v]) => [h('dt', {}, T[k]), h('dd', {}, String(v))]));
   const list = (G.actions ? G.actions(s) : []).slice();
   if (G.plan && !ended && G.plan(s)) list.push({ id: 'finish', label: 'finish' });
-  acts.replaceChildren(...list.map(a => h('button', { class: 'pill gold', type: 'button', onclick: () => action(a.id) }, T[a.label])));
+  syncButtons(acts, list.map(a => ({ key: a.id, cls: 'pill gold', label: T[a.label], run: () => action(a.id) })));
 }
 const optLabel = (k, v) => k === 'draw' ? T['oDraw' + v] : k === 'pairs' ? fmt(T.oPairs, { n: v }) : k === 'suits' ? (v === 1 ? T.oHouse1 : fmt(T.oHouses, { n: v })) : v === 9 ? T.oNine : T.oQuick;
 
