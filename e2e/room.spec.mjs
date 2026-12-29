@@ -357,6 +357,23 @@ test.describe('toolbar buttons while the table redraws', () => {
   });
 });
 
+test('the title is whole on small phones in every edition, and translators leave it alone', async ({ page }) => {
+  test.setTimeout(120_000);
+  for (const width of [320, 360, 390]) {
+    await page.setViewportSize({ width, height: 640 });
+    for (const path of ['', 'ar/', 'es/', 'fr/', 'it/', 'cs/', 'hi/', 'ur/', 'ru/', 'pt/', 'zh-hans/', 'zh-hant/', 'ja/', 'ko/', 'de/', 'tr/', 'fa/', 'la/', 'eo/', 'tok/']) {
+      await page.goto(BASE + path);
+      await expect(page.locator('.mast h1')).toHaveAttribute('translate', 'no');
+      const clear = await page.evaluate(() => {
+        const title = document.querySelector('.mast h1'), range = document.createRange(); range.selectNodeContents(title);
+        const box = name => document.querySelector(name).getBoundingClientRect(), neighbors = [box('.cnd-lang'), box('.mast .brand')], bar = box('.mast');
+        return title.scrollWidth <= title.clientWidth + 1 && [...range.getClientRects()].every(r => r.top >= bar.top - 1 && r.bottom <= bar.bottom + 1 && neighbors.every(n => r.left >= n.right - 1 || r.right <= n.left + 1));
+      });
+      expect(clear, `${path || 'en'} at ${width}`).toBe(true);
+    }
+  }
+});
+
 test.describe('motion and sound', () => {
   test('a new deal animates and any input skips it without dealing twice', async ({ page }) => {
     await page.goto(BASE, { waitUntil: 'commit' }); // start watching before the page finishes loading: the deal is over within a few seconds
@@ -377,8 +394,10 @@ test.describe('motion and sound', () => {
     await open(page);
     const d = await page.locator('.card .in').first().evaluate(e => getComputedStyle(e).transitionDuration.split(',')[0]);
     expect(parseFloat(d)).toBeGreaterThanOrEqual(0.22); expect(parseFloat(d)).toBeLessThanOrEqual(0.29);
+    // The page notes each movement as it starts, so a slow machine can't look too late.
+    await page.evaluate(() => { globalThis.__moves = 0; const animate = Element.prototype.animate; Element.prototype.animate = function (...args) { globalThis.__moves++; return animate.apply(this, args); }; });
     await tap(page, 'stock', 23);
-    expect(await page.evaluate(() => document.getAnimations().length)).toBeGreaterThan(0);
+    await page.waitForFunction(() => globalThis.__moves > 0);
   });
 
   test('silent by default; card sounds are opt-in, independently muted and really play', async ({ page, browserName }) => {
@@ -393,8 +412,10 @@ test.describe('motion and sound', () => {
     if (browserName === 'chromium') { // headless Firefox and WebKit have no audio device here, so their contexts never leave 'suspended'
       await page.waitForFunction(() => globalThis.__room.snd.status().state === 'running');
       await ready(page);
+      // The page keeps the highest number of voices heard, so a short sound can't slip past between two looks.
+      await page.evaluate(() => { globalThis.__voices = 0; setInterval(() => { globalThis.__voices = Math.max(globalThis.__voices, globalThis.__room.snd.status().voices); }, 5); });
       await tap(page, 'stock', 23);
-      await page.waitForFunction(() => globalThis.__room.snd.status().voices > 0, null, { timeout: 3000 });
+      await page.waitForFunction(() => globalThis.__voices > 0, null, { timeout: 3000 });
     }
     await ready(page);
     await page.locator('.tools .pill', { hasText: 'Settings' }).click();

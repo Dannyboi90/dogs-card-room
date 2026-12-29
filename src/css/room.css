@@ -128,7 +128,7 @@ dialog.dlg::backdrop{background:#170a1fb3}
 .bigcard img{width:min(128px,27vw);height:auto;aspect-ratio:5/7;border-radius:5.6%/4%;box-shadow:0 2px 6px #24142e66}
 
 @media(max-width:560px){
-  .mast{padding-block:5px;gap:6px 10px;flex-wrap:nowrap}.mast .brand img{height:30px;width:auto}.mast h1{font-size:.98rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mast{padding-block:5px;gap:6px 10px;flex-wrap:nowrap}.mast .brand img{height:30px;width:auto}.mast h1{font-size:.98rem;line-height:1.15;min-width:0;text-wrap:balance}
   .cnd-lang summary{padding:6px 10px;font-size:.88rem}
   main{padding-top:6px}.pill{font-size:.84rem;padding:6px 12px;flex:none}.pill.game{font-size:.95rem}
   /* one swipeable row each, so the cards keep the screen */
@@ -136,5 +136,6 @@ dialog.dlg::backdrop{background:#170a1fb3}
   .bar::-webkit-scrollbar,.tools::-webkit-scrollbar{display:none}.modes{flex-wrap:nowrap}
   .table{border-radius:12px}.tools{gap:5px;margin-bottom:6px}.dogline{font-size:.92rem}.lead{margin-bottom:4px}
 }
+@media(max-width:345px){.mast h1{font-size:.84rem;hyphens:auto;overflow-wrap:anywhere}}
 @media(max-height:480px) and (orientation:landscape){.mast h1{display:none}.mast .brand img{height:30px}.tools{margin-bottom:4px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
