@@ -95,7 +95,7 @@ ${alternates}
 <a class="skip" href="#table">${esc(T.skip)}</a>
 <header class="mast">
 <a class="brand" href="${MAIN}${L.path}" aria-label="${esc(T.home)}"><picture><source srcset="${a}brand/wordmark-dark.svg" media="(prefers-color-scheme: dark)"><img src="${a}brand/wordmark-light.svg" alt="catnamed.dog" width="153" height="44"></picture></a>
-<h1>${esc(T.title)}</h1>
+<h1 translate="no">${esc(T.title)}</h1>
 <details class="cnd-lang" lang="${L.tag}" dir="${L.dir}"><summary aria-label="${esc(T.language)}: ${esc(L.name)}"><span>${esc(L.name)}</span><span aria-hidden="true">▾</span></summary><ul aria-label="${esc(T.language)}">${langs}</ul></details>
 </header>
 <main id="room"><noscript><p>${esc(T.noscript)}</p></noscript><p id="reload" class="reload" hidden><a class="pill" href="">${esc(T.newDeal)}</a></p></main>
