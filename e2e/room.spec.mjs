@@ -370,6 +370,7 @@ test('the title is whole on small phones in every edition, and translators leave
         return title.scrollWidth <= title.clientWidth + 1 && [...range.getClientRects()].every(r => r.top >= bar.top - 1 && r.bottom <= bar.bottom + 1 && neighbors.every(n => r.left >= n.right - 1 || r.right <= n.left + 1));
       });
       expect(clear, `${path || 'en'} at ${width}`).toBe(true);
+      await ready(page); // leaving while the game's code is still arriving makes Firefox report the interrupted download
     }
   }
 });
