@@ -19,7 +19,7 @@ export default {
   live: '{n} cartas estão escondidas de você. {m} delas dariam uma jogada. Chance de a próxima ser uma delas: {p}.',
   liveNone: 'Aqui nada mais depende da sorte. Você vê tudo.',
   livePair: 'Vire qualquer carta. A gêmea dela é uma das outras {n} viradas para baixo. No chute, você acerta {p} das vezes.',
-  liveRun: 'Células livres: {c}. Colunas vazias: {e}. A maior sequência que você pode mover tem {x}.',
+  liveRun: 'Células livres {c} · Colunas vazias {e} · Máximo de cartas que dá para mover agora entre colunas {x}',
   liveBid: 'Com a carta aberta, você teria {x} das 8 da casa {house}. Você também recebe duas das 26 cartas que não vê, então cada uma que falta tem {p} de chance de vir para você.',
   livePts: 'Pontos das cartas até agora: você e a Dog {a}, os outros {b}. Ainda faltam {x} de {y}, contando 10 da última vaza. A metade é {h}.',
 
@@ -43,9 +43,9 @@ export default {
       'Quatro células livres, uma carta em cada. São para estacionar, não para morar.',
       'Desenterre primeiro os Ases e os Dois. Depois mande cada casa de volta, do Ás ao Rei.'],
     t: 'Procure os Ases antes da primeira jogada. O mais fundo mostra onde cavar.',
-    q: 'Você tem três células livres e uma coluna vazia. Quantas cartas pode mover como uma só sequência?',
-    a: 'Três cartas esperam nas células e uma se move sozinha: são quatro. Estacione essas quatro na coluna vazia, mova outras quatro e traga as primeiras de volta. Quatro, duas vezes.',
-    u: 'Uma célula livre soma. Uma coluna vazia dobra. Então esvazie uma coluna antes de encher as células.',
+    q: 'Com três células livres e uma coluna vazia, quantas cartas no máximo dá para mover em sequência sobre uma carta compatível?',
+    a: 'Só com as células dá para mover 4 cartas. Deixe 4 na coluna vazia, mova as outras 4 para o destino e ponha as primeiras por cima. São 8.',
+    u: 'Se o destino for a própria coluna vazia, o limite é 4. Ela não pode servir de estacionamento ao mesmo tempo.',
     f: 'Com quatro células, dá para vencer todos os jogos, menos cerca de 1 em 90.000. Sem nenhuma, cerca de 1 em 470.',
   },
 

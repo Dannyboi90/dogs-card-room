@@ -49,14 +49,26 @@ test('the experiment deals from the real game: the opening tables say the same',
   }
 });
 
-test('FreeCell: the run the lesson promises is the run the game allows', () => {
-  assert.equal(run(3, 1), 8); assert.equal(run(4, 0), 5);
-  const G = byId('freecell'), long = range(8).map(i => 12 - i).map((v, i) => (i % 2 ? 26 : 0) + v); // King of Paws, Queen of Moons ... down to Six
-  const rest = range(52).filter(k => !long.includes(k)), cells = [rest.pop(), -1, -1, -1];
-  const s = { t: [long.slice(1), [long[0]], [], rest.slice(0, 9), rest.slice(9, 18), rest.slice(18, 27), rest.slice(27, 36), rest.slice(36)], cells, f: [[], [], [], []], moves: 0 };
+test('FreeCell counts helpers separately from the landing column', () => {
+  const G = byId('freecell');
+  const run8 = ['QS','JH','10S','9H','8S','7H','6S','5H'].map(kOf);
+  const rest = range(52).filter(k => !run8.includes(k) && ![kOf('KH'), kOf('KC')].includes(k));
+  const cells = [rest.pop(), -1, -1, -1];
+  const s = { t: [run8, [kOf('KH')], [], [kOf('KC')], rest.slice(0,10), rest.slice(10,20), rest.slice(20,30), rest.slice(30)], cells, f: [[], [], [], []], moves: 0 };
+  assert.ok(G.check(s));
+  assert.equal(run(3, 1), 8);
+  assert.equal(run(4, 0), 5);
+  const landings = n => G.dests(s, G.pick(s, 't0', 8 - n));
+  assert.ok(landings(8).includes('t1'), 'black Queen on red King');
+  assert.ok(!landings(8).includes('t3'), 'black Queen cannot land on black King');
+  assert.ok(landings(4).includes('t2'));
+  assert.ok(!landings(5).includes('t2'));
   assert.deepEqual(live(G, s), { key: 'liveRun', c: 3, e: 1, x: 8 });
-  const sel = G.pick(s, 't0', 0);
-  assert.ok(sel && sel.n === 7 && G.dests(s, sel).includes('t1'), 'seven cards go, as the lesson says');
+  s.t[4].unshift(s.t[1].pop());
+  assert.equal(G.capacity(s, 't3'), 16);
+  assert.equal(live(G, s).x, 8, 'a second empty column cannot invent a 16-card run');
+  s.t[1].push(s.t[4].pop());
+  assert.equal(live(G, s).x, 4, 'only the last four cards fit in the empty column');
 });
 
 test('the odds on the table never use a hidden card', () => {

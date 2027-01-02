@@ -19,7 +19,7 @@ export default {
   live: '{n} Karten sind für dich verdeckt. {m} davon würden dir einen Zug geben. Chance, dass die nächste es tut: {p}.',
   liveNone: 'Hier ist nichts mehr dem Zufall überlassen. Du siehst alles.',
   livePair: 'Deck irgendeine Karte auf. Ihr Zwilling ist eine der {n} anderen verdeckten Karten. Blind geraten triffst du in {p} der Fälle.',
-  liveRun: 'Freie Zellen: {c}. Leere Spalten: {e}. Die längste Folge, die du bewegen kannst: {x}.',
+  liveRun: 'Freie Zellen {c} · Leere Spalten {e} · So viele Karten kannst du gerade auf einmal zwischen Spalten verschieben {x}',
   liveBid: 'Mit der offenen Karte hättest du {x} der 8 {house}. Dazu bekommst du zwei der 26 Karten, die du nicht siehst. Jede fehlende kommt also mit {p} Wahrscheinlichkeit zu dir.',
   livePts: 'Kartenpunkte bisher: du und Dog {a}, die anderen {b}. Noch offen: {x} von {y}, mit 10 für den letzten Stich. Die Hälfte ist {h}.',
 
@@ -43,9 +43,9 @@ export default {
       'Vier freie Zellen, je eine Karte. Das sind Parkplätze, keine Wohnungen.',
       'Grab zuerst die Asse und Zweien aus. Dann schick jedes Haus heim, vom Ass bis zum König.'],
     t: 'Such die Asse vor deinem ersten Zug. Das tiefste zeigt dir, wo du graben musst.',
-    q: 'Du hast drei freie Zellen und eine leere Spalte. Wie viele Karten kannst du als eine Folge bewegen?',
-    a: 'Drei Karten warten in den Zellen, eine bewegt sich allein: Das sind vier. Park diese vier in der leeren Spalte, beweg vier weitere und hol die ersten zurück. Vier, und das zweimal.',
-    u: 'Eine freie Zelle addiert. Eine leere Spalte verdoppelt. Räum also eine Spalte, bevor du die Zellen füllst.',
+    q: 'Du hast drei freie Zellen und eine leere Spalte. Wie viele Karten kannst du als Folge höchstens auf eine passende Karte legen?',
+    a: 'Mit den Zellen allein schaffst du 4 Karten. Parke 4 in der leeren Spalte, lege die nächsten 4 auf die passende Karte und die geparkten obendrauf. Das sind 8.',
+    u: 'Ist die leere Spalte selbst das Ziel, liegt die Grenze bei 4. Du kannst dort nicht gleichzeitig Karten parken.',
     f: 'Mit vier Zellen sind alle Spiele zu gewinnen, bis auf etwa 1 von 90.000. Ganz ohne Zellen etwa 1 von 470.',
   },
 

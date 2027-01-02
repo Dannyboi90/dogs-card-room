@@ -41,7 +41,7 @@ export const ODDS = {
   balot: { p: 7 / 31, opts: [6, 23, 50], f: '7 ÷ 31', trial: r => { const d = shuffle(PACK.slice(), r), i = d.indexOf(12), j = d.indexOf(11); return i >> 3 === j >> 3; } },
 };
 export const experiment = (id, r, n = 1000) => { let hits = 0; for (let i = 0; i < n; i++) if (ODDS[id].trial(r)) hits++; return hits; };
-export const run = (cells, columns) => (cells + 1) * 2 ** columns; // FreeCell: the longest run that can move
+export const run = (cells, columns) => (cells + 1) * 2 ** columns; // FreeCell capacity, counting only empty helper columns
 
 // ---- the table in play ---------------------------------------------------------------------
 // { n, m }: n cards are hidden, m of them would give a play. Or a game's own line: { key, ...values }.
@@ -50,7 +50,18 @@ export function live(G, s) {
   const count = (list, ok) => ({ n: list.length, m: list.filter(ok).length });
   if (G.id === 'freecell') {
     const c = s.cells.filter(k => k < 0).length, e = s.t.filter(col => !col.length).length;
-    return { key: 'liveRun', c, e, x: run(c, e) };
+    // The quiz asks about capacity. The live table needs an actual landing place.
+    let x = 0;
+    s.t.forEach((col, j) => {
+      for (let i = 0; i < col.length - x; i++) {
+        const selection = G.pick(s, 't' + j, i);
+        if (selection && G.dests(s, selection).some(dest => dest.startsWith('t'))) {
+          x = selection.n;
+          break;
+        }
+      }
+    });
+    return { key: 'liveRun', c, e, x };
   }
   if (G.id === 'pairs') { const down = G.view(s, 600, {}).cards.filter(c => !c.up).length, n = s.face.length === 1 ? down : down - 1; return n > 0 ? { key: 'livePair', n, m: 1 } : { n: 0, m: 0 }; }
   if (G.id === 'golf') { const ends = s.t.filter(c => c.length).map(top); return count(s.done ? [] : unseen([...s.t.flat(), ...s.waste]), k => ends.some(e => near(e, k))); }

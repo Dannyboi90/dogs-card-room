@@ -19,7 +19,7 @@ export default {
   live: '{n} cartes te sont cachées. {m} d’entre elles te donneraient un coup. Chance que la prochaine en soit une : {p}.',
   liveNone: 'Ici, plus rien n’est laissé au hasard. Tu vois tout.',
   livePair: 'Retourne n’importe quelle carte. Sa jumelle est l’une des {n} autres encore cachées. Au hasard, on tombe dessus {p} du temps.',
-  liveRun: 'Cellules libres : {c}. Colonnes vides : {e}. La plus longue suite que tu peux déplacer : {x}.',
+  liveRun: 'Cases libres {c} · Colonnes vides {e} · Maximum de cartes déplaçables entre colonnes en ce moment {x}',
   liveBid: 'Avec la carte ouverte, tu aurais {x} des 8 cartes de la maison {house}. Tu reçois aussi deux des 26 cartes que tu ne vois pas, donc chaque carte manquante a {p} de chances de venir à toi.',
   livePts: 'Points de cartes pour l’instant : toi et Dog {a}, les autres {b}. Encore à gagner : {x} sur {y}, dont 10 pour le dernier pli. La moitié, c’est {h}.',
 
@@ -43,9 +43,9 @@ export default {
       'Quatre cellules libres, une carte dans chacune. C’est pour se garer, pas pour habiter.',
       'Dégage d’abord les As et les Deux. Ensuite, renvoie chaque maison chez elle, de l’As au Roi.'],
     t: 'Repère les As avant ton premier coup. Le plus enfoui te dit où creuser.',
-    q: 'Tu as trois cellules libres et une colonne vide. Combien de cartes peux-tu déplacer en une seule suite ?',
-    a: 'Trois cartes attendent dans les cellules et une bouge toute seule : ça fait quatre. Gare ces quatre-là dans la colonne vide, déplaces-en quatre autres, puis récupère les premières. Quatre, deux fois.',
-    u: 'Une cellule libre ajoute. Une colonne vide double. Alors vide une colonne avant de remplir tes cellules.',
+    q: 'Avec trois cases libres et une colonne vide, combien de cartes au maximum peux-tu déplacer en une suite sur une carte compatible ?',
+    a: 'Les cases suffisent pour déplacer 4 cartes. Pose 4 cartes dans la colonne vide, déplace les 4 autres sur la carte qui convient et remets les premières par-dessus. Ça fait 8.',
+    u: 'Pour aller dans la colonne vide elle-même, la limite tombe à 4. Elle ne peut plus servir de parking.',
     f: 'Avec quatre cellules, toutes les donnes sont gagnables sauf environ 1 sur 90 000. Sans aucune, environ 1 sur 470.',
   },
 

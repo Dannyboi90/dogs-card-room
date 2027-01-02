@@ -19,7 +19,7 @@ export default {
   live: 'Chartae tibi occultae: {n}. Ex his lusum tibi darent: {m}. Spes ut proxima det: {p}.',
   liveNone: 'Hic nihil iam casui relictum est. Omnia vides.',
   livePair: 'Verte quamlibet chartam. Gemina eius est una ex aliis {n} aversis. Caeco casu inveniri potest {p}.',
-  liveRun: 'Cellae liberae: {c}. Columnae vacuae: {e}. Longissima series quam movere potes: {x}.',
+  liveRun: 'Cellae vacuae {c} · Columnae vacuae {e} · Plurimae chartae nunc simul ex columna in columnam transferendae {x}',
   liveBid: 'Charta aperta sumpta, ex 8 chartis domus {house} habebis {x}. Accipies etiam duas ex 26 chartis quas non vides; ergo cuique quae deest spes est {p} ut ad te veniat.',
   livePts: 'Puncta chartarum adhuc: tu et Dog {a}, ceteri {b}. Restant {x} ex {y}, cum 10 pro ultimo capto. Dimidium est {h}.',
 
@@ -43,9 +43,9 @@ export default {
       'Quattuor cellae liberae, una charta in quaque. Ad morandum sunt, non ad habitandum.',
       'Primum Monades et Dyades effode. Deinde quamque domum remitte, a Monade ad Regem.'],
     t: 'Quaere Monades ante primum motum. Altissima docet ubi fodiendum sit.',
-    q: 'Tres cellas liberas et unam columnam vacuam habes. Quot chartas ut unam seriem movere potes?',
-    a: 'Tres chartae in cellis manent et una sola movetur: ecce quattuor. Has quattuor in columna vacua pone, quattuor alias move, primas reduc. Quattuor, et id bis.',
-    u: 'Cella libera addit. Columna vacua duplicat. Ergo columnam vacua antequam cellas imples.',
+    q: 'Habes tres cellas vacuas et unam columnam vacuam. Quot chartas ordine dispositas ad summum simul in chartam idoneam transferre potes?',
+    a: 'Solis cellis 4 chartas transferre potes. Depone 4 in columna vacua, transfer alias 4 in chartam idoneam, deinde superpone depositas. Ita fiunt 8.',
+    u: 'Si in ipsam columnam vacuam chartas transfers, numerus maximus est 4. Ubi chartas ponere vis, ibi eas interim deponere non potes.',
     f: 'Cum quattuor cellis omnes ludi vinci possunt, praeter fere 1 ex 90000. Sine cellis fere 1 ex 470.',
   },
 

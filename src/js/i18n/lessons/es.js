@@ -19,7 +19,7 @@ export default {
   live: 'Hay {n} cartas que no ves. {m} de ellas te darían una jugada. Probabilidad de que la próxima lo haga: {p}.',
   liveNone: 'Aquí ya no queda nada al azar. Lo ves todo.',
   livePair: 'Da la vuelta a cualquier carta. Su gemela es una de las otras {n} que siguen boca abajo. A ciegas se acierta el {p} de las veces.',
-  liveRun: 'Celdas libres: {c}. Columnas vacías: {e}. La escalera más larga que puedes mover es de {x}.',
+  liveRun: 'Celdas libres {c} · Columnas vacías {e} · Máximo de cartas que puedes mover ahora entre columnas {x}',
   liveBid: 'Con la carta abierta tendrías {x} de las 8 de {house}. Además recibes dos de las 26 cartas que no ves, así que cada una que falta tiene un {p} de llegarte.',
   livePts: 'Puntos de cartas hasta ahora: tú y Dog {a}, los otros {b}. Quedan {x} de {y}, contando 10 de la última baza. La mitad son {h}.',
 
@@ -43,9 +43,9 @@ export default {
       'Cuatro celdas libres, una carta en cada una. Son para aparcar, no para vivir.',
       'Desentierra primero los Ases y los Doses. Luego manda cada casa a su sitio, del As al Rey.'],
     t: 'Busca los Ases antes de mover nada. El más hondo te dice dónde cavar.',
-    q: 'Tienes tres celdas libres y una columna vacía. ¿Cuántas cartas puedes mover como una sola escalera?',
-    a: 'Tres cartas esperan en las celdas y una se mueve sola: ya son cuatro. Aparca esas cuatro en la columna vacía, mueve otras cuatro y recupera las primeras. Cuatro, dos veces.',
-    u: 'Una celda libre suma. Una columna vacía duplica. Así que vacía una columna antes de llenar las celdas.',
+    q: 'Tienes tres celdas libres y una columna vacía. ¿Cuántas cartas puedes mover como máximo en una serie sobre una carta que encaja?',
+    a: 'Con las celdas puedes mover 4 cartas. Deja 4 en la columna vacía, mueve las otras 4 a su destino y coloca encima las que apartaste. Son 8.',
+    u: 'Si el destino es la propia columna vacía, el límite es 4. Ya no puedes usarla para aparcar cartas.',
     f: 'Con cuatro celdas se pueden ganar todos los repartos menos 1 de cada 90 000, más o menos. Sin ninguna, 1 de cada 470.',
   },
 
