@@ -19,7 +19,7 @@ export default {
   live: 'sina lukin ala e lipu {n}. lipu {m} li pana e ken musi tawa sina. lipu kama li pona la ni li ken: {p}.',
   liveNone: 'ijo ale li open. sina lukin e ale.',
   livePair: 'o open e lipu wan. lipu sama ona li lon insa pi lipu len ante {n}. sina sona ala la sina ken kama jo e ona: {p}.',
-  liveRun: 'lupa awen: {c}. linja pi lipu ala: {e}. linja suli pi ken tawa: {x}.',
+  liveRun: 'lupa awen pi lipu ala {c} · linja pi lipu ala {e} · tenpo ni la sina ken tawa e lipu {x} lon tenpo wan tan linja tawa linja ante.',
   liveBid: 'sina jo e lipu open la sina jo e lipu {x} tan lipu 8 pi tomo {house}. sina jo kin e lipu tu tan lipu len 26. lipu wile wan li ken kama tawa sina: {p}.',
   livePts: 'nanpa lipu lon tenpo ni: sina en To {a}. jan ante {b}. awen: {x} tan {y}. kulupu pini li nanpa 10. nanpa meso li {h}.',
 
@@ -43,9 +43,9 @@ export default {
       'lupa awen tu tu. lipu wan li lon lupa wan. ni li tawa awen lili. ni li tomo ala.',
       'open la o alasa e lipu nanpa wan e lipu tu. ni la o tawa e tomo ale tan nanpa wan tawa jan lawa.'],
     t: 'pali open la o alasa lukin e lipu nanpa wan. ona li anpa mute la ona li toki e ma pali.',
-    q: 'sina jo e lupa awen tu wan e linja wan pi lipu ala. lipu pi mute seme li ken tawa sama linja wan?',
-    a: 'lipu tu wan li awen lon lupa. lipu wan li tawa. ni li tu tu. o awen e ona lon linja pi lipu ala. o tawa e lipu tu tu ante. o kama e lipu open. tu tu, lon tenpo tu.',
-    u: 'lupa awen li namako. linja pi lipu ala li mute tu. ni la o weka e linja lon open. o pana e lipu tawa lupa lon pini.',
+    q: 'lupa awen 3 li jo ala e lipu. linja 1 li jo ala e lipu. sina ken tawa e lipu pi mute seme lon tenpo wan tawa lipu ante pi pona tawa ni?',
+    a: 'lupa taso la sina ken tawa e lipu 4. o pana e lipu 4 lon linja weka. o tawa e lipu 4 ante tawa lipu pona. o pana e lipu awen lon sewi ona. ni li lipu 8.',
+    u: 'sina wile tawa e lipu tawa linja pi lipu ala la sina ken tawa e lipu 4 taso. linja ni li ken ala awen e lipu ante.',
     f: 'lupa awen tu tu la musi ale li ken pini pona. musi 1 tan 90 000 li ken ala. lupa ala la musi 1 tan 470 li ken.',
   },
 

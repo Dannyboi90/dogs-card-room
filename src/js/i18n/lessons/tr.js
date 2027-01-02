@@ -19,7 +19,7 @@ export default {
   live: 'Senden saklı {n} kart var. Bunların {m} tanesi sana hamle verir. Sıradakinin onlardan biri olma ihtimali: {p}.',
   liveNone: 'Burada artık şansa kalan bir şey yok. Her şeyi görüyorsun.',
   livePair: 'Herhangi bir kartı çevir. İkizi, kapalı duran diğer {n} karttan biri. Rastgele denersen {p} ihtimalle bulursun.',
-  liveRun: 'Boş hücre: {c}. Boş sütun: {e}. Taşıyabileceğin en uzun dizi: {x}.',
+  liveRun: 'Boş hücre {c} · Boş sütun {e} · Şu an sütunlar arasında tek seferde taşınabilecek en fazla kart {x}',
   liveBid: 'Açık kartı alırsan elinde 8 {house} kartından {x} tanesi olur. Görmediğin 26 karttan ikisi daha gelir, yani eksik olan her birinin sana gelme ihtimali {p}.',
   livePts: 'Şimdiye kadarki kart puanı: sen ve Dog {a}, diğerleri {b}. Son elin 10 puanıyla birlikte {y} puandan {x} tanesi hâlâ ortada. Yarısı {h}.',
 
@@ -43,9 +43,9 @@ export default {
       'Dört boş hücre, her birine bir kart. Park etmek için, oturmak için değil.',
       'Önce As’ları ve İkili’leri çıkar. Sonra her evi As’tan Papaz’a yerine gönder.'],
     t: 'İlk hamleden önce As’ları bul. En derindeki, nereyi kazacağını söyler.',
-    q: 'Üç boş hücren ve bir boş sütunun var. Tek dizi hâlinde kaç kart taşıyabilirsin?',
-    a: 'Üç kart hücrelerde bekler, biri kendi başına gider: dört eder. Bu dördü boş sütuna park et, dört kart daha taşı, ilk dördü geri getir. Dört, iki kere.',
-    u: 'Boş hücre ekler. Boş sütun ikiye katlar. Demek ki hücreleri doldurmadan önce bir sütun boşalt.',
+    q: 'Üç boş hücren ve bir boş sütunun var. Uygun bir kartın üzerine tek dizi halinde en fazla kaç kart taşıyabilirsin?',
+    a: 'Yalnız hücrelerle 4 kart taşırsın. Önce 4 kartı boş sütuna bırak, sonraki 4 kartı uygun kartın üzerine taşı, sonra ayırdıklarını üstlerine koy. Toplam 8.',
+    u: 'Hedef boş sütunun kendisiyse sınır 4. Hedefi geçici park yeri olarak kullanamazsın.',
     f: 'Dört hücreyle, yaklaşık 90.000 oyundan 1 tanesi dışında hepsi kazanılabilir. Hiç hücre olmadan yaklaşık 470 oyundan 1 tanesi.',
   },
 

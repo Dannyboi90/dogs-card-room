@@ -19,7 +19,7 @@ export default {
   live: '{n} carte ti sono nascoste. {m} di queste ti darebbero una mossa. Probabilità che la prossima lo faccia: {p}.',
   liveNone: 'Qui non c’è più niente affidato al caso. Vedi tutto.',
   livePair: 'Gira una carta qualsiasi. La sua gemella è una delle altre {n} ancora coperte. A caso la si trova il {p} delle volte.',
-  liveRun: 'Celle libere: {c}. Colonne vuote: {e}. La scala più lunga che puoi spostare è di {x}.',
+  liveRun: 'Celle libere {c} · Colonne vuote {e} · Massimo di carte che puoi spostare ora fra colonne {x}',
   liveBid: 'Con la carta scoperta avresti {x} delle 8 carte della casa {house}. In più ricevi due delle 26 carte che non vedi, quindi ognuna di quelle mancanti ha il {p} di probabilità di arrivare a te.',
   livePts: 'Punti delle carte finora: tu e Dog {a}, gli altri {b}. Ne restano {x} su {y}, contando i 10 dell’ultima presa. La metà è {h}.',
 
@@ -43,9 +43,9 @@ export default {
       'Quattro celle libere, una carta ciascuna. Servono per parcheggiare, non per abitarci.',
       'Tira fuori prima gli Assi e i Due. Poi rimanda a casa ogni casa, dall’Asso al Re.'],
     t: 'Cerca gli Assi prima della prima mossa. Quello più sepolto ti dice dove scavare.',
-    q: 'Hai tre celle libere e una colonna vuota. Quante carte puoi spostare come un’unica scala?',
-    a: 'Tre carte aspettano nelle celle e una si muove da sola: fanno quattro. Parcheggia quelle quattro nella colonna vuota, spostane altre quattro e riporta indietro le prime. Quattro, due volte.',
-    u: 'Una cella libera aggiunge. Una colonna vuota raddoppia. Quindi svuota una colonna prima di riempire le celle.',
+    q: 'Hai tre celle libere e una colonna vuota. Quante carte al massimo puoi spostare in sequenza su una carta compatibile?',
+    a: 'Con le sole celle sposti 4 carte. Lascia 4 carte nella colonna vuota, sposta le altre 4 sulla carta giusta e rimettici sopra le prime. In tutto sono 8.',
+    u: 'Se la meta è la colonna vuota, il limite è 4. Non puoi usarla anche come parcheggio.',
     f: 'Con quattro celle si possono vincere tutte le smazzate tranne circa 1 su 90.000. Senza nessuna, circa 1 su 470.',
   },
 

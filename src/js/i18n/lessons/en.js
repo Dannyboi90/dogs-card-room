@@ -7,7 +7,7 @@ export default {
   live: '{n} cards are hidden from you. {m} of them would give you a play. Chance that the next one does: {p}.',
   liveNone: 'Nothing here is left to chance now. You can see it all.',
   livePair: 'Turn over any card. Its twin is one of the other {n} face-down cards. A blind guess finds it {p} of the time.',
-  liveRun: 'Free cells: {c}. Empty columns: {e}. The longest run you can move is {x}.',
+  liveRun: 'Free cells {c} · Empty columns {e} · Most cards you can move between columns right now {x}',
   liveBid: 'Take the open card and you hold {x} of the 8 {house}. You also get two of the 26 cards you can’t see, so each missing one has a {p} chance of coming to you.',
   livePts: 'Card points won so far: you and Dog {a}, the others {b}. Still to come: {x} of {y}, counting 10 for the last trick. Half is {h}.',
 
@@ -24,9 +24,9 @@ export default {
     o: 'Nothing is hidden. So whose fault is it?',
     s: ['All 52 cards are face up. Plan before you touch anything.', 'Go down by one and swap colors. Any card can start an empty column.', 'Four free cells hold one card each. They’re for parking, not for living in.', 'Dig out the Aces and Twos first. Then send every house home, Ace to King.'],
     t: 'Look for the Aces before your first move. The deepest one tells you where to dig.',
-    q: 'You have three free cells and one empty column. How many cards can you move as one run?',
-    a: 'Three cards wait in the cells and one moves by itself: that’s four. Park those four in the empty column, move four more, and bring the first four back. Four, twice.',
-    u: 'A free cell adds. An empty column doubles. So clear a column before you fill your cells.',
+    q: 'You have three free cells and one empty column. How many cards can you move at most in a run onto a card that fits?',
+    a: 'You can move 4 cards with the cells alone. Park 4 in the empty column, move the next 4 onto the waiting card, then bring the parked cards back. That’s 8.',
+    u: 'If you’re moving into the empty column itself, the limit is 4. You can’t park cards where you’re trying to land.',
     f: 'With four cells, all but about 1 deal in 90,000 can be won. With none, about 1 in 470.',
   },
   pairs: {

@@ -289,6 +289,18 @@ test.describe('secrecy and opponents', () => {
     expect(await state(page)).toEqual(fresh);
   });
 
+  test('Crazy Eights: pressing Pass keeps the keyboard at the table', async ({ page }) => {
+    const hand = range(52).filter(k => k >= 13 && k % 13 !== 0 && k % 13 !== 7).slice(0, 24);
+    const dog = range(52).filter(k => k && !hand.includes(k));
+    const st = { hand, dog, pile: [0], stock: [], suit: 0, turn: 'you', drew: 0, drawn: -1, need: 0, passes: 0, over: null, seed: 1, last: null };
+    await open(page, { game: 'eights', storage: { 'dcr:v1:eights:': save({ order: range(52), seed: 1 }, st) }, settings: {} });
+    const pass = page.locator('.acts .pill', { hasText: 'Pass' });
+    await pass.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.felt')).toBeFocused();
+    await expect(page.locator('.felt [tabindex="0"]')).toBeFocused();
+  });
+
   test('Crazy Eights: closing the house chooser never strands the player', async ({ page }) => {
     const hand = [7, 0], dog = [13, 14], pile = [1]; // Eight of Paws in hand, Two of Paws showing
     const st = { hand, dog, pile, stock: range(52).filter(k => ![...hand, ...dog, ...pile].includes(k)), suit: 0, turn: 'you', drew: 0, drawn: -1, need: 0, passes: 0, over: null, seed: 1, last: null };

@@ -150,10 +150,13 @@ const phrase = a => fmt(T[a.label], { house: T.houses[a.q] }); // a button, a ca
 const optLabel = (k, v) => k === 'to' ? (v === 152 ? T.oMatch : T.oHand) : k === 'draw' ? T['oDraw' + v] : k === 'pairs' ? fmt(T.oPairs, { n: v }) : k === 'suits' ? (v === 1 ? T.oHouse1 : fmt(T.oHouses, { n: v })) : v === 9 ? T.oNine : T.oQuick;
 
 function action(id) {
+  const passing = G.id === 'eights' && id === 'pass' && acts.contains(document.activeElement);
   if (id === 'finish') return runPlan();
   if (id === 'next') newDeal({ carry: s });
   else if (id === 'sheet') return openSheet();
   else { const ns = G.act(s, id, -1); if (ns) commit(ns); }
+  // Pass disappears during Dog's turn. Keep keyboard focus on the table until play resumes.
+  if (passing && document.activeElement === document.body && !s.over) table.wait();
   if (G.id === 'balot' && document.activeElement === document.body) { const b = acts.querySelector('.pill') || table.cur; if (b) b.focus({ preventScroll: true }); else table.wait(); } // the pressed call is gone: keep the keyboard at the table
 }
 

@@ -19,7 +19,7 @@ export default {
   live: 'Skrytých karet: {n}. Z nich by ti tah přineslo: {m}. Šance, že to bude hned ta další: {p}.',
   liveNone: 'Tady už nic není na náhodě. Vidíš všechno.',
   livePair: 'Otoč kteroukoli kartu. Její dvojče je jedna ze zbývajících skrytých karet, je jich {n}. Naslepo ho najdeš v {p} případů.',
-  liveRun: 'Volné buňky: {c}. Prázdné sloupce: {e}. Nejdelší řada, kterou můžeš přesunout: {x}.',
+  liveRun: 'Volné buňky {c} · Prázdné sloupce {e} · Nejvíc karet, které teď přesuneš mezi sloupci {x}',
   liveBid: 'S otevřenou kartou budeš mít z domu {house} {x} z 8 karet. Dostaneš k ní ještě dvě z 26 karet, které nevidíš, takže každá chybějící k tobě přijde s šancí {p}.',
   livePts: 'Body za karty zatím: ty a Dog {a}, ti druzí {b}. Zbývá {x} z {y}, včetně 10 za poslední zdvih. Polovina je {h}.',
 
@@ -43,9 +43,9 @@ export default {
       'Čtyři volné buňky, každá na jednu kartu. Jsou na parkování, ne na bydlení.',
       'Nejdřív vyhrab Esa a Dvojky. Potom pošli každý dům domů, od Esa po Krále.'],
     t: 'Najdi Esa před prvním tahem. To nejhlubší ti řekne, kde kopat.',
-    q: 'Máš tři volné buňky a jeden prázdný sloupec. Kolik karet můžeš přesunout jako jednu řadu?',
-    a: 'Tři karty počkají v buňkách a jedna se přesune sama: to jsou čtyři. Zaparkuj je v prázdném sloupci, přesuň další čtyři a ty první vrať. Čtyři, a to dvakrát.',
-    u: 'Volná buňka přidává. Prázdný sloupec zdvojnásobuje. Takže uvolni sloupec dřív, než zaplníš buňky.',
+    q: 'Máš tři volné buňky a jeden prázdný sloupec. Kolik karet v řadě můžeš nejvýše přesunout na kartu, která se k nim hodí?',
+    a: 'Jen s buňkami přesuneš 4 karty. Odlož 4 do prázdného sloupce, přesuň další 4 na vhodnou kartu a na ně vrať odložené. Celkem 8.',
+    u: 'Při přesunu přímo do prázdného sloupce je limit 4. Cíl nemůže zároveň sloužit jako odkladiště.',
     f: 'Se čtyřmi buňkami lze vyhrát všechna rozdání kromě asi 1 z 90 000. Bez buněk asi 1 ze 470.',
   },
 

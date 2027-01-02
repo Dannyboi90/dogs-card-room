@@ -19,7 +19,7 @@ export default {
   live: '{n} kartoj estas kaŝitaj de vi. {m} el ili donus al vi movon. Ŝanco, ke la sekva faros tion: {p}.',
   liveNone: 'Nenio plu dependas de hazardo ĉi tie. Vi vidas ĉion.',
   livePair: 'Turnu iun ajn karton. Ĝia ĝemelo estas unu el la aliaj {n} kovritaj kartoj. Blinda diveno trafas ĝin en {p} de la okazoj.',
-  liveRun: 'Liberaj ĉeloj: {c}. Malplenaj kolumnoj: {e}. La plej longa vico, kiun vi povas movi: {x}.',
+  liveRun: 'Liberaj ĉeloj {c} · Malplenaj kolumnoj {e} · Plej multe da kartoj nun kune moveblaj inter kolumnoj {x}',
   liveBid: 'Kun la malfermita karto vi havus {x} el la 8 kartoj de la domo {house}. Vi ricevas ankaŭ du el la 26 kartoj, kiujn vi ne vidas, do ĉiu mankanta havas ŝancon de {p} veni al vi.',
   livePts: 'Kartopoentoj ĝis nun: vi kaj Dog {a}, la aliaj {b}. Restas {x} el {y}, inkluzive de 10 por la lasta preno. Duono estas {h}.',
 
@@ -43,9 +43,9 @@ export default {
       'Kvar liberaj ĉeloj, po unu karto. Ili estas por parkado, ne por loĝado.',
       'Unue elfosu la Asojn kaj Duojn. Poste sendu ĉiun domon hejmen, de Aso ĝis Reĝo.'],
     t: 'Serĉu la Asojn antaŭ via unua movo. La plej profunda diras al vi, kie fosi.',
-    q: 'Vi havas tri liberajn ĉelojn kaj unu malplenan kolumnon. Kiom da kartoj vi povas movi kiel unu vicon?',
-    a: 'Tri kartoj atendas en la ĉeloj kaj unu moviĝas mem: jen kvar. Parku tiujn kvar en la malplena kolumno, movu kvar pliajn, kaj revenigu la unuajn. Kvar, dufoje.',
-    u: 'Libera ĉelo aldonas. Malplena kolumno duobligas. Do malplenigu kolumnon, antaŭ ol vi plenigos la ĉelojn.',
+    q: 'Vi havas tri liberajn ĉelojn kaj unu malplenan kolumnon. Kiom da kartoj maksimume vi povas kune movi sur taŭgan karton?',
+    a: 'Per la ĉeloj sole vi movas 4 kartojn. Metu 4 en la malplenan kolumnon, movu la aliajn 4 sur la taŭgan karton kaj remetu la unuajn sur ilin. Jen 8.',
+    u: 'Se la celo estas la malplena kolumno mem, la limo estas 4. Vi ne povas samtempe uzi la celon kiel provizoran lokon.',
     f: 'Kun kvar ĉeloj ĉiuj disdonoj estas venkeblaj, krom ĉirkaŭ 1 el 90 000. Sen ĉeloj, ĉirkaŭ 1 el 470.',
   },
 
